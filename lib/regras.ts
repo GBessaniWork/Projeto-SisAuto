@@ -54,6 +54,11 @@ export function totalComDesconto(
   itens: { quantidade: number; precoUnitario: number }[],
   desconto: number,
 ): number {
-  const bruto = itens.reduce((s, i) => s + i.quantidade * i.precoUnitario, 0);
-  return Math.round(bruto * (1 - desconto / 100) * 100) / 100;
+  // Como no portal: o preço unitário com desconto é arredondado nos centavos antes de multiplicar.
+  const total = itens.reduce((s, i) => s + i.quantidade * precoComDesconto(i.precoUnitario, desconto), 0);
+  return Math.round(total * 100) / 100;
+}
+
+export function precoComDesconto(precoTabela: number, desconto: number): number {
+  return Math.round(precoTabela * (1 - desconto / 100) * 100 + 1e-9) / 100;
 }
