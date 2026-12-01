@@ -5,7 +5,30 @@ import { salvarPedido } from "@/lib/acoes/pedidos";
 import { reais, totalComDesconto } from "@/lib/regras";
 import type { Cliente, Filial, ItemPedido, PedidoDetalhe } from "@/lib/tipos";
 
-const itemVazio = (): ItemPedido => ({ codigo: "", descricao: "", cor: "", quantidade: 1, unidade: "peça", precoUnitario: 0 });
+type Cor = { cor: string; qtd: string };
+type Artigo = { codigo: string; descricao: string; unidade: string; preco: string; cores: Cor[] };
+
+const corVazia = (): Cor => ({ cor: "", qtd: "" });
+const artigoVazio = (): Artigo => ({ codigo: "", descricao: "", unidade: "peça", preco: "", cores: [corVazia()] });
+
+// Junta as linhas salvas (uma por cor) de volta em artigos.
+function agrupar(itens: ItemPedido[]): Artigo[] {
+  const mapa = new Map<string, Artigo>();
+  for (const i of itens) {
+    const chave = [i.codigo, i.descricao ?? "", i.unidade ?? "", i.precoUnitario].join("|");
+    if (!mapa.has(chave)) {
+      mapa.set(chave, {
+        codigo: i.codigo,
+        descricao: i.descricao ?? "",
+        unidade: i.unidade ?? "peça",
+        preco: i.precoUnitario ? String(i.precoUnitario).replace(".", ",") : "",
+        cores: [],
+      });
+    }
+    mapa.get(chave)!.cores.push({ cor: i.cor ?? "", qtd: String(i.quantidade).replace(".", ",") });
+  }
+  return [...mapa.values()];
+}
 
 function numero(v: string): number {
   const n = Number(v.replace(/\./g, "").replace(",", "."));
@@ -30,8 +53,7 @@ export default function FormPedido({
   const [pagamento, setPagamento] = useState(pedido?.formaPagamento ?? cliente?.formaPagamento ?? "");
   const [prazo, setPrazo] = useState(pedido?.prazo ?? cliente?.prazo ?? "");
   const [obs, setObs] = useState(pedido?.observacoes ?? "");
-  const [itens, setItens] = useState<ItemPedido[]>(pedido?.itens.length ? pedido.itens : [itemVazio()]);
-  const [precos, setPrecos] = useState<string[]>(itens.map((i) => (i.precoUnitario ? String(i.precoUnitario).replace(".", ",") : "")));
+  const [artigos, setArtigos] = useState<Artigo[]>(pedido?.itens.length ? agrupar(pedido.itens) : [artigoVazio()]);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, iniciar] = useTransition();
 
@@ -45,21 +67,44 @@ export default function FormPedido({
     }
   }
 
-  function mudarItem(i: number, campo: keyof ItemPedido, valor: string) {
-    setItens((lista) => lista.map((it, n) => (n === i ? { ...it, [campo]: campo === "quantidade" ? numero(valor) : valor } : it)));
+  function mudarArtigo(i: number, campo: "codigo" | "descricao" | "unidade" | "preco", valor: string) {
+    setArtigos((l) => l.map((a, n) => (n === i ? { ...a, [campo]: valor } : a)));
   }
-  function mudarPreco(i: number, valor: string) {
-    setPrecos((p) => p.map((x, n) => (n === i ? valor : x)));
-    setItens((lista) => lista.map((it, n) => (n === i ? { ...it, precoUnitario: numero(valor) } : it)));
+  function mudarCor(i: number, j: number, campo: keyof Cor, valor: string) {
+    setArtigos((l) =>
+      l.map((a, n) => (n === i ? { ...a, cores: a.cores.map((c, m) => (m === j ? { ...c, [campo]: valor } : c)) } : a)),
+    );
   }
-  function adicionar() {
-    setItens((l) => [...l, itemVazio()]);
-    setPrecos((p) => [...p, ""]);
+  function adicionarCor(i: number) {
+    setArtigos((l) => l.map((a, n) => (n === i ? { ...a, cores: [...a.cores, corVazia()] } : a)));
   }
-  function remover(i: number) {
-    setItens((l) => l.filter((_, n) => n !== i));
-    setPrecos((p) => p.filter((_, n) => n !== i));
+  function removerCor(i: number, j: number) {
+    setArtigos((l) => l.map((a, n) => (n === i ? { ...a, cores: a.cores.filter((_, m) => m !== j) } : a)));
   }
+  function adicionarArtigo() {
+    setArtigos((l) => [...l, artigoVazio()]);
+  }
+  function removerArtigo(i: number) {
+    setArtigos((l) => l.filter((_, n) => n !== i));
+  }
+
+  // Cada cor vira uma linha do pedido.
+  const itens: ItemPedido[] = useMemo(
+    () =>
+      artigos.flatMap((a) =>
+        a.cores
+          .filter((c) => numero(c.qtd) > 0)
+          .map((c) => ({
+            codigo: a.codigo,
+            descricao: a.descricao,
+            cor: c.cor,
+            quantidade: numero(c.qtd),
+            unidade: a.unidade,
+            precoUnitario: numero(a.preco),
+          })),
+      ),
+    [artigos],
+  );
 
   const desc = numero(desconto);
   const total = useMemo(() => totalComDesconto(itens, desc), [itens, desc]);
@@ -125,49 +170,80 @@ export default function FormPedido({
       </section>
 
       <h2>Itens</h2>
-      {itens.map((it, i) => (
-        <section key={i} className="cartao">
-          <div className="duas">
+      {artigos.map((a, i) => {
+        const qtdArtigo = a.cores.reduce((t, c) => t + numero(c.qtd), 0);
+        return (
+          <section key={i} className="cartao">
+            <div className="duas">
+              <label className="campo">
+                Código do artigo
+                <input value={a.codigo} onChange={(e) => mudarArtigo(i, "codigo", e.target.value)} inputMode="numeric" required />
+              </label>
+              <label className="campo">
+                Unidade
+                <select value={a.unidade} onChange={(e) => mudarArtigo(i, "unidade", e.target.value)}>
+                  <option>peça</option>
+                  <option>kg</option>
+                  <option>m</option>
+                </select>
+              </label>
+            </div>
             <label className="campo">
-              Código
-              <input value={it.codigo} onChange={(e) => mudarItem(i, "codigo", e.target.value)} inputMode="numeric" required />
+              Artigo
+              <input value={a.descricao} onChange={(e) => mudarArtigo(i, "descricao", e.target.value)} placeholder="Ex.: Felpudo Premium" />
             </label>
             <label className="campo">
-              Cor
-              <input value={it.cor ?? ""} onChange={(e) => mudarItem(i, "cor", e.target.value)} inputMode="numeric" />
+              Preço de tabela (R$ por {a.unidade})
+              <input inputMode="decimal" value={a.preco} onChange={(e) => mudarArtigo(i, "preco", e.target.value)} placeholder="0,00" />
             </label>
-          </div>
-          <label className="campo">
-            Artigo
-            <input value={it.descricao ?? ""} onChange={(e) => mudarItem(i, "descricao", e.target.value)} placeholder="Ex.: Felpudo Premium" />
-          </label>
-          <div className="duas">
-            <label className="campo">
-              Quantidade
-              <input inputMode="decimal" value={String(it.quantidade).replace(".", ",")} onChange={(e) => mudarItem(i, "quantidade", e.target.value)} />
-            </label>
-            <label className="campo">
-              Unidade
-              <select value={it.unidade ?? "peça"} onChange={(e) => mudarItem(i, "unidade", e.target.value)}>
-                <option>peça</option>
-                <option>kg</option>
-                <option>m</option>
-              </select>
-            </label>
-          </div>
-          <label className="campo">
-            Preço de tabela (R$ por unidade)
-            <input inputMode="decimal" value={precos[i] ?? ""} onChange={(e) => mudarPreco(i, e.target.value)} placeholder="0,00" />
-          </label>
-          <div className="linha">
-            <span className="detalhe">Subtotal: {reais(it.quantidade * it.precoUnitario * (1 - desc / 100))}</span>
-            {itens.length > 1 && (
-              <button type="button" className="botao-sec" onClick={() => remover(i)}>Remover</button>
-            )}
-          </div>
-        </section>
-      ))}
-      <button type="button" className="botao-sec" onClick={adicionar}>+ Adicionar item</button>
+
+            <div className="cores">
+              <div className="cores-titulo">
+                <span>Cor</span>
+                <span>Qtd. ({a.unidade})</span>
+                <span />
+              </div>
+              {a.cores.map((c, j) => (
+                <div key={j} className="cor-linha">
+                  <input aria-label="Cor" value={c.cor} onChange={(e) => mudarCor(i, j, "cor", e.target.value)} inputMode="numeric" placeholder="Nº" />
+                  <input
+                    aria-label="Quantidade"
+                    value={c.qtd}
+                    onChange={(e) => mudarCor(i, j, "qtd", e.target.value)}
+                    onKeyDown={(e) => {
+                      // Enter na quantidade abre a próxima cor em vez de salvar o pedido.
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        if (j === a.cores.length - 1) adicionarCor(i);
+                      }
+                    }}
+                    inputMode="decimal"
+                    enterKeyHint="next"
+                    placeholder="0"
+                  />
+                  {a.cores.length > 1 ? (
+                    <button type="button" className="botao-x" aria-label="Remover cor" onClick={() => removerCor(i, j)}>×</button>
+                  ) : (
+                    <span />
+                  )}
+                </div>
+              ))}
+              <button type="button" className="botao-sec" onClick={() => adicionarCor(i)}>+ Cor</button>
+            </div>
+
+            <div className="linha">
+              <span className="detalhe">
+                {a.cores.filter((c) => numero(c.qtd) > 0).length} cor(es) · {String(qtdArtigo).replace(".", ",")} {a.unidade} ·{" "}
+                {reais(qtdArtigo * numero(a.preco) * (1 - desc / 100))}
+              </span>
+              {artigos.length > 1 && (
+                <button type="button" className="botao-sec" onClick={() => removerArtigo(i)}>Remover artigo</button>
+              )}
+            </div>
+          </section>
+        );
+      })}
+      <button type="button" className="botao-sec" onClick={adicionarArtigo}>+ Adicionar artigo</button>
 
       <label className="campo">
         Observações
