@@ -2,6 +2,11 @@ import { clientesDemo, pedidosDemo } from "./demo";
 import { supabaseConfigurado, supabaseServidor } from "./supabase/server";
 import type { Cliente, Filial, Pedido, PedidoDetalhe, StatusPedido } from "./tipos";
 
+function falhou(onde: string, e: { message: string; code?: string }): never {
+  console.error(`[sisauto] ${onde}:`, e.code, e.message);
+  throw new Error(`${onde}: ${e.message}`);
+}
+
 export function modoDemo(): boolean {
   return !supabaseConfigurado();
 }
@@ -13,7 +18,7 @@ export async function listarClientes(): Promise<Cliente[]> {
     .from("clientes")
     .select("id, empresa, contato, telefone, cnpj, desconto, prazo, forma_pagamento, observacoes, lista_desejos(artigo)")
     .order("contato");
-  if (error) throw error;
+  if (error) falhou("consulta", error);
   return (data ?? []).map((c) => ({
     id: c.id,
     empresa: c.empresa,
@@ -35,7 +40,7 @@ export async function listarPedidos(): Promise<Pedido[]> {
     .from("pedidos")
     .select("id, numero_fabrica, cliente_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, filiais(nome), notas_fiscais(numero)")
     .order("criado_em", { ascending: false });
-  if (error) throw error;
+  if (error) falhou("consulta", error);
   return (data ?? []).map((p) => {
     const filial = p.filiais as unknown as { nome: string } | null;
     const notas = (p.notas_fiscais ?? []) as { numero: string }[];
@@ -71,7 +76,7 @@ export async function listarFiliais(): Promise<Filial[]> {
       .from("filiais")
       .select("id, nome, minimo_tabela_cheia, minimo_com_desconto")
       .order("nome");
-    if (error) throw error;
+    if (error) falhou("consulta", error);
     return data ?? [];
   };
   let linhas = await ler();
@@ -81,7 +86,7 @@ export async function listarFiliais(): Promise<Filial[]> {
       .insert({ nome: "Eurotextil" })
       .select("id")
       .single();
-    if (error) throw error;
+    if (error) falhou("consulta", error);
     const { error: e2 } = await db.from("filiais").insert(
       filiaisDemo.map((f) => ({
         fabrica_id: fab.id,
@@ -112,7 +117,7 @@ export async function buscarPedido(id: string): Promise<PedidoDetalhe | null> {
     .select("id, numero_fabrica, cliente_id, filial_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, observacoes, filiais(nome), notas_fiscais(numero), itens_pedido(id, codigo, descricao, cor, quantidade, unidade, preco_unitario)")
     .eq("id", id)
     .maybeSingle();
-  if (error) throw error;
+  if (error) falhou("consulta", error);
   if (!p) return null;
   const filial = p.filiais as unknown as { nome: string } | null;
   const notas = (p.notas_fiscais ?? []) as { numero: string }[];

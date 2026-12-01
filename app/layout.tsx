@@ -19,7 +19,15 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const db = await supabaseServidor();
-  const logado = db ? Boolean((await db.auth.getUser()).data.user) : false;
+  const usuario = db ? (await db.auth.getUser()).data.user : null;
+  const logado = Boolean(usuario);
+  if (db && usuario) {
+    // Garante o cadastro do representante mesmo se o gatilho do banco não rodou.
+    const { error } = await db
+      .from("representantes")
+      .upsert({ id: usuario.id, nome: usuario.user_metadata?.nome ?? usuario.email ?? "Representante" }, { onConflict: "id", ignoreDuplicates: true });
+    if (error) console.error("[sisauto] representante:", error.message);
+  }
   return (
     <html lang="pt-BR">
       <body>
