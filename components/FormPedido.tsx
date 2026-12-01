@@ -137,6 +137,14 @@ export default function FormPedido({
   const filial = filiais.find((f) => f.id === filialId);
   const minimo = desc > 0 ? filial?.minimoComDesconto ?? 6000 : filial?.minimoTabelaCheia ?? 3000;
   const falta = Math.max(0, minimo - total);
+  // Na busca de artigos, só aparecem os que existem na filial escolhida.
+  const catalogoFilial = useMemo(
+    () =>
+      filial
+        ? CATALOGO.filter((c) => c.filiais.length === 0 || c.filiais.some((f) => nomeFilialTabela(f) === filial.nome))
+        : CATALOGO,
+    [filial],
+  );
 
   function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -197,10 +205,10 @@ export default function FormPedido({
 
       <h2>Itens</h2>
       <datalist id="catalogo-codigos">
-        {CATALOGO.map((c) => <option key={c.codigo} value={c.codigo} label={c.descricao} />)}
+        {catalogoFilial.map((c) => <option key={c.codigo} value={c.codigo} label={c.descricao} />)}
       </datalist>
       <datalist id="catalogo-nomes">
-        {CATALOGO.map((c) => <option key={c.codigo} value={c.descricao} />)}
+        {catalogoFilial.map((c) => <option key={c.codigo} value={c.descricao} />)}
       </datalist>
       {artigos.map((a, i) => {
         const qtdArtigo = a.cores.reduce((t, c) => t + numero(c.qtd), 0);
