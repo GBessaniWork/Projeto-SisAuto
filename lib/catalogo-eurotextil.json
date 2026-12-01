@@ -1,0 +1,3991 @@
+{
+"atualizadaEm": "01/12/2026",
+"artigos": [
+{
+"codigo": "5226",
+"descricao": "ALFAIATARIA GENOVA 1,50L 92% POLYESTER 8% ELASTANO",
+"unidade": "m",
+"preco": 10.55,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5376",
+"descricao": "ALFAIATARIA MANCHESTER 1,50L 80% POLYESTER 20%",
+"unidade": "m",
+"preco": 12.11,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5302",
+"descricao": "ALFAIATARIA MELANGE TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.66,
+"ipi": null,
+"filiais": [],
+"faixas": []
+},
+{
+"codigo": "5309",
+"descricao": "ALFAIATARIA MILAO SPANDEX 1,50L 96% POLYESTER 4%",
+"unidade": "m",
+"preco": 21.0,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5213",
+"descricao": "ALFAIATARIA NEW LOOK TINTO 1,50L 90% POLYESTER 10%",
+"unidade": "m",
+"preco": 7.46,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6298",
+"descricao": "ALFAIATARIA NYLON VALENTINO 1,50L 80%POLYE 20%POLIA",
+"unidade": "m",
+"preco": 11.0,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5866",
+"descricao": "ALFAIATARIA TREVISO 1,50L 92% POLYESTER 8% ELASTANO",
+"unidade": "m",
+"preco": 12.11,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6023",
+"descricao": "BLACKOUT 100% 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 16.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "1112",
+"descricao": "BLACKOUT 2,80L 100% POLIESTER",
+"unidade": "m",
+"preco": 15.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5056",
+"descricao": "BLACKOUT LINEN DECORACAO 100% RAMADO 2,80L 100%",
+"unidade": "m",
+"preco": 23.55,
+"ipi": 3.25,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5892",
+"descricao": "BLACKOUT STAR LINEN 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 19.44,
+"ipi": 3.25,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5151",
+"descricao": "BOUCLE TINTO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 11.92,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6237",
+"descricao": "BUBBLE LACE ESTAMPADO 001 1,50L 96%POLYES 4%ELAST",
+"unidade": "kg",
+"preco": 59.9,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4816",
+"descricao": "CAMBRAIA DE LINHO 1,37L 100% LINHO",
+"unidade": "m",
+"preco": 65.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "46",
+"descricao": "CAMISARIA 1573 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.18,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5128",
+"descricao": "CAMISARIA SPANDEX 1,50L 92% POLYESTER 8% ELASTANO",
+"unidade": "m",
+"preco": 4.8,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6004",
+"descricao": "CAMISARIA TWILL SPANDEX 1,50L 92% POLYESTER 8%",
+"unidade": "m",
+"preco": 6.11,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6035",
+"descricao": "CAMISAS",
+"unidade": "peça",
+"preco": 7.7,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4468",
+"descricao": "CAMISAS DRY ACTIVE",
+"unidade": "peça",
+"preco": 7.7,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4047",
+"descricao": "CETIM BANDEIRA 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.99,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5910",
+"descricao": "CETIM BATE BOLA 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4548",
+"descricao": "CETIM BUCOL 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5212",
+"descricao": "CETIM C/ELASTANO 1,50L 97% POLYE 3%ELAST",
+"unidade": "m",
+"preco": 5.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4885",
+"descricao": "CETIM TINTO 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "172",
+"descricao": "CETIM TWIST 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.23,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4861",
+"descricao": "CEY AIR FLOW TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.11,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "176",
+"descricao": "CHARMUSSY ESTAMPADO 1,48L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.5,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "201",
+"descricao": "CHIFFON TINTO 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 4.1
+}
+]
+},
+{
+"codigo": "3667",
+"descricao": "CHITAO FLEX 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.5,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6188",
+"descricao": "COBRE LEITO 3D RAVENA KING 3 PECAS",
+"unidade": "peça",
+"preco": 75.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5154",
+"descricao": "COBRE LEITO BALLE CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 76.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5156",
+"descricao": "COBRE LEITO BALLE KING 3 PECAS",
+"unidade": "peça",
+"preco": 88.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5155",
+"descricao": "COBRE LEITO BALLE QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6059",
+"descricao": "COBRE LEITO PALAZZO CASAL 3 PEÇAS",
+"unidade": "peça",
+"preco": 111.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6060",
+"descricao": "COBRE LEITO PALAZZO QUEEN 3 PEÇAS",
+"unidade": "peça",
+"preco": 118.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6062",
+"descricao": "COBRE LEITO PALAZZO SUPER KING 3 PEÇAS",
+"unidade": "peça",
+"preco": 138.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5436",
+"descricao": "COBRE LEITO SPERANZA CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 76.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5438",
+"descricao": "COBRE LEITO SPERANZA KING 3 PECAS",
+"unidade": "peça",
+"preco": 88.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5437",
+"descricao": "COBRE LEITO SPERANZA QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5965",
+"descricao": "COLCHA CAPRI ALEGRA CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 53.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5966",
+"descricao": "COLCHA CAPRI ALEGRA QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 58.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5968",
+"descricao": "COLCHA CAPRI ALEGRA SUPER KING 3 PECAS",
+"unidade": "peça",
+"preco": 66.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5993",
+"descricao": "COLCHA CAPRI ESSENTIAL KING 3 PECAS",
+"unidade": "peça",
+"preco": 61.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5992",
+"descricao": "COLCHA CAPRI ESSENTIAL QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 57.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5994",
+"descricao": "COLCHA CAPRI ESSENTIAL SUPER KING 3 PECAS",
+"unidade": "peça",
+"preco": 66.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5970",
+"descricao": "COLCHA CAPRI GARDEN CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 52.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5972",
+"descricao": "COLCHA CAPRI GARDEN KING 3 PECAS",
+"unidade": "peça",
+"preco": 61.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5971",
+"descricao": "COLCHA CAPRI GARDEN QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 57.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5969",
+"descricao": "COLCHA CAPRI GARDEN SOLTEIRO 2 PECAS",
+"unidade": "peça",
+"preco": 35.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5237",
+"descricao": "COLCHA SIENA CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 52.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5961",
+"descricao": "COLCHA SIENA COLORS CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 49.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5963",
+"descricao": "COLCHA SIENA COLORS KING 3 PECAS",
+"unidade": "peça",
+"preco": 58.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5962",
+"descricao": "COLCHA SIENA COLORS QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 54.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5960",
+"descricao": "COLCHA SIENA COLORS SOLTEIRO 2 PECAS",
+"unidade": "peça",
+"preco": 35.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5491",
+"descricao": "COLCHA SIENA DOUBLE CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 49.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5493",
+"descricao": "COLCHA SIENA DOUBLE KING 3 PECAS",
+"unidade": "peça",
+"preco": 58.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5492",
+"descricao": "COLCHA SIENA DOUBLE QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 54.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5490",
+"descricao": "COLCHA SIENA DOUBLE SOLTEIRO 2 PECAS",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5494",
+"descricao": "COLCHA SIENA DOUBLE SUPER KING 3 PECAS",
+"unidade": "peça",
+"preco": 64.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5239",
+"descricao": "COLCHA SIENA KING 3 PECAS",
+"unidade": "peça",
+"preco": 61.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5238",
+"descricao": "COLCHA SIENA QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 57.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5236",
+"descricao": "COLCHA SIENA SOLTEIRO 2 PECAS",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5240",
+"descricao": "COLCHA SIENA SUPER KING 3 PECAS",
+"unidade": "peça",
+"preco": 66.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6024",
+"descricao": "COLCHA TEEN & KIDS F",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6025",
+"descricao": "COLCHA TEEN & KIDS M",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4697",
+"descricao": "CORAL FLEECE 3D 1,60L 100% POLYESTER",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5025",
+"descricao": "CORAL FLEECE ESTAMPADO 1,60L 100% POLYESTER",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4788",
+"descricao": "CORAL FLEECE LISO 1,60L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.66,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5254",
+"descricao": "CORAL FLEECE TINTO 2,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 26.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5791",
+"descricao": "COTTON EMBROIDERY LIBERTY 1,30L 100%ALGODAO BORD",
+"unidade": "m",
+"preco": 21.0,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4385",
+"descricao": "COTTON EMBROIDERY LUNA 1,30L 100%ALGODAO/BORDADO:",
+"unidade": "m",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4503",
+"descricao": "COTTON EMBROIDERY PRADO 1,30L 100% ALGOD / BORD 100%",
+"unidade": "m",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5109",
+"descricao": "COTTON VOIL AIRJET TINTO 1,47L 100% ALGODAO",
+"unidade": "m",
+"preco": 8.63,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 8.4
+}
+]
+},
+{
+"codigo": "4009",
+"descricao": "COURO ECOLOGICO DULL TINTO 1,40L 100%POLYES RECOB",
+"unidade": "m",
+"preco": 9.88,
+"ipi": 3.25,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5244",
+"descricao": "COURO VIP 1,40L 100%VISCOSE RECOB 100%POLIURETANO PU",
+"unidade": "m",
+"preco": 24.33,
+"ipi": 3.25,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5142",
+"descricao": "CREPE AMANDA 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.0,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4506",
+"descricao": "DAMASK 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4262",
+"descricao": "DAMASK 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 13.11,
+"ipi": null,
+"filiais": [
+"ES",
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "3312",
+"descricao": "DIAMOND SATIN TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.8,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5181",
+"descricao": "DRY ACTIVE 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.1
+}
+]
+},
+{
+"codigo": "5230",
+"descricao": "DRY COLMEIA 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.1
+}
+]
+},
+{
+"codigo": "5426",
+"descricao": "DRY TINTO 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.1
+}
+]
+},
+{
+"codigo": "250",
+"descricao": "ELEGANT TWILL TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.98,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 8.75
+}
+]
+},
+{
+"codigo": "5339",
+"descricao": "EUROBRIM 1,60L 80% POLYESTER 20% ALGODAO",
+"unidade": "m",
+"preco": 10.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5933",
+"descricao": "EUROBRIM 1,70L 80% POLYESTER 20% ALGODAO",
+"unidade": "m",
+"preco": 11.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5414",
+"descricao": "EUROBRIM PESADO 1,60L 80% POLYESTER 20% ALGODAO",
+"unidade": "m",
+"preco": 12.11,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5934",
+"descricao": "EUROBRIM PESADO 1,70L 80% POLYESTER 20% ALGODAO",
+"unidade": "m",
+"preco": 13.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6097",
+"descricao": "EUROBRIM RIP STOP 1,70L 80%POLYESTER 20%ALGODAO",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5612",
+"descricao": "EUROLEEN ARTEDECOR 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5607",
+"descricao": "EUROLEEN CLASSIC 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5619",
+"descricao": "EUROSTAR 150 FIOS ESTAMPADO 2,50L 100% ALGODAO",
+"unidade": "m",
+"preco": 15.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5111",
+"descricao": "EUROSTAR 230 FIOS RAMADO 2,50L 100% ALGODAO",
+"unidade": "m",
+"preco": 18.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 17.52
+}
+]
+},
+{
+"codigo": "706",
+"descricao": "EUROSTAR 230 FIOS TINTO 2,50L 100% ALGODAO",
+"unidade": "m",
+"preco": 18.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 17.44
+}
+]
+},
+{
+"codigo": "5434",
+"descricao": "EUROSTAR 230 FIOS TINTO 2,80L 100% ALGODAO",
+"unidade": "m",
+"preco": 19.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 18.33
+}
+]
+},
+{
+"codigo": "1469",
+"descricao": "EUROSTAR 400 FIOS DOBBY 001 2,80L 100% ALGODAO",
+"unidade": "m",
+"preco": 36.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5503",
+"descricao": "EUROSTAR 400 FIOS DOBBY 002 2,80L 100% ALGODAO",
+"unidade": "m",
+"preco": 36.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4802",
+"descricao": "EUROSTAR 400 FIOS RAMADO 2,80L 100% ALGODÃO",
+"unidade": "m",
+"preco": 37.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 36.11
+}
+]
+},
+{
+"codigo": "1468",
+"descricao": "EUROSTAR 400 FIOS TINTO 2,80L 100% ALGODÃO",
+"unidade": "m",
+"preco": 37.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 36.11
+}
+]
+},
+{
+"codigo": "5079",
+"descricao": "EUROSTAR BAMBOO 400 FIOS 2,80L 100% BAMBOO",
+"unidade": "m",
+"preco": 43.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 41.0
+}
+]
+},
+{
+"codigo": "5260",
+"descricao": "FELPUDO ESTAMPADO 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 9.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6008",
+"descricao": "FELPUDO MAGICO 0,30L 80% POLYESTER 20% POLIAMIDA",
+"unidade": "m",
+"preco": 2.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6005",
+"descricao": "FELPUDO PREMIUM DOBBY 1,45L 80% POLYESTER 20%",
+"unidade": "m",
+"preco": 8.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6335",
+"descricao": "FELPUDO PREMIUM JACQUARD TINTO 1,45L 80% POLYES 20%",
+"unidade": "m",
+"preco": 9.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "3886",
+"descricao": "FELPUDO PREMIUM TINTO 1,45L 80%POLYESTER 20%",
+"unidade": "m",
+"preco": 9.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4335",
+"descricao": "FELPUDO TROPICAL TINTO 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 1.0,
+"cores": "0/102",
+"preco": 6.6
+},
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 8.11
+}
+]
+},
+{
+"codigo": "5694",
+"descricao": "FLANNEL FLEECE JACQUARD 001 2,40L 100% POLYESTER",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5692",
+"descricao": "FLANNEL FLEECE PREMIUM 2,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 28.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4985",
+"descricao": "FLANNEL FLEECE STRIPES TINTO 2,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 28.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5202",
+"descricao": "GABARDINE MADRID 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.99,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 6.77
+}
+]
+},
+{
+"codigo": "5481",
+"descricao": "HAVANA SPANDEX ESTAMPADO 1,50L 92% POLYESTER 8%",
+"unidade": "m",
+"preco": 7.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "1742",
+"descricao": "HEAVY WEAR 1,60L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.78,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 5000.0,
+"cores": "0/100",
+"preco": 5.67
+}
+]
+},
+{
+"codigo": "5424",
+"descricao": "HELANKA FASHION 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.9
+}
+]
+},
+{
+"codigo": "2248",
+"descricao": "HELANKA HIPER SOFT 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.9
+}
+]
+},
+{
+"codigo": "2817",
+"descricao": "HELANKA HIPER SOFT ESTAMP 1,80L 100%POLIESTER",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4923",
+"descricao": "HELANKA LISA 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 27.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 26.9
+}
+]
+},
+{
+"codigo": "6057",
+"descricao": "HELANKA LISA NEON 1,80L 100% POLYESTER",
+"unidade": "kg",
+"preco": 28.31,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4721",
+"descricao": "HIDROLIGHT SPANDEX 1,50L 92% POLYESTER 8% ELASTANO",
+"unidade": "m",
+"preco": 4.8,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 4.7
+}
+]
+},
+{
+"codigo": "4195",
+"descricao": "HIDRONAUTIC SPANDEX 1,50L 92% POLY 8% ELAST",
+"unidade": "m",
+"preco": 5.29,
+"ipi": null,
+"filiais": [
+"ES",
+"FL"
+],
+"faixas": [
+{
+"minimo": 5000.0,
+"cores": "0/100",
+"preco": 5.19
+}
+]
+},
+{
+"codigo": "6142",
+"descricao": "ITY SPAN KOREA 1,50L 92%POLYESTER 8%ELASTANO",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6197",
+"descricao": "JOGO DE LENCOL BORDADO ESSENCIALLE CASAL 4 PECAS",
+"unidade": "peça",
+"preco": 75.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6199",
+"descricao": "JOGO DE LENCOL BORDADO ESSENCIALLE KING 4 PECAS",
+"unidade": "peça",
+"preco": 88.78,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6198",
+"descricao": "JOGO DE LENCOL BORDADO ESSENCIALLE QUEEN 4 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6196",
+"descricao": "JOGO DE LENCOL BORDADO ESSENCIALLE SOLTEIRO 3 PECAS",
+"unidade": "peça",
+"preco": 58.78,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5808",
+"descricao": "JOGO DE LENCOL BORDADO INGLES CASAL 3 PECAS",
+"unidade": "peça",
+"preco": 42.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5163",
+"descricao": "JOGO DE LENCOL BORDADO INGLES CASAL 4 PECAS",
+"unidade": "peça",
+"preco": 69.89,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5810",
+"descricao": "JOGO DE LENCOL BORDADO INGLES KING 3 PECAS",
+"unidade": "peça",
+"preco": 49.89,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5165",
+"descricao": "JOGO DE LENCOL BORDADO INGLES KING 4 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5849",
+"descricao": "JOGO DE LENCOL BORDADO INGLES PROVENCE CASAL 4",
+"unidade": "peça",
+"preco": 69.89,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5824",
+"descricao": "JOGO DE LENCOL BORDADO INGLES PROVENCE KING 3 PECAS",
+"unidade": "peça",
+"preco": 46.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5851",
+"descricao": "JOGO DE LENCOL BORDADO INGLES PROVENCE KING 4 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5850",
+"descricao": "JOGO DE LENCOL BORDADO INGLES PROVENCE QUEEN 4",
+"unidade": "peça",
+"preco": 76.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5821",
+"descricao": "JOGO DE LENCOL BORDADO INGLES PROVENCE SOLTEIRO 2",
+"unidade": "peça",
+"preco": 29.89,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5809",
+"descricao": "JOGO DE LENCOL BORDADO INGLES QUEEN 3 PECAS",
+"unidade": "peça",
+"preco": 46.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5164",
+"descricao": "JOGO DE LENCOL BORDADO INGLES QUEEN 4 PECAS",
+"unidade": "peça",
+"preco": 76.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5807",
+"descricao": "JOGO DE LENCOL BORDADO INGLES SOLTEIRO 2 PECAS",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5754",
+"descricao": "JOGO DE LENCOL BORDADO INGLES SOLTEIRO 3 PECAS",
+"unidade": "peça",
+"preco": 49.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6193",
+"descricao": "JOGO DE LENCOL BORDADO SERENA CASAL 4 PECAS",
+"unidade": "peça",
+"preco": 69.89,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6195",
+"descricao": "JOGO DE LENCOL BORDADO SERENA KING 4 PECAS",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6194",
+"descricao": "JOGO DE LENCOL BORDADO SERENA QUEEN 4 PECAS",
+"unidade": "peça",
+"preco": 76.56,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6192",
+"descricao": "JOGO DE LENCOL BORDADO SERENA SOLTEIRO 3 PECAS",
+"unidade": "peça",
+"preco": 49.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6110",
+"descricao": "JOGO DE LENCOL BORDADO VERONA CASAL 4 PECAS",
+"unidade": "peça",
+"preco": 64.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6112",
+"descricao": "JOGO DE LENCOL BORDADO VERONA KING 4 PECAS",
+"unidade": "peça",
+"preco": 72.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6111",
+"descricao": "JOGO DE LENCOL BORDADO VERONA QUEEN 4 PECAS",
+"unidade": "peça",
+"preco": 68.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6082",
+"descricao": "JUTA 270GSM 1,00L 100% JUTA NATURAL",
+"unidade": "m",
+"preco": 7.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5806",
+"descricao": "KIT FRONHA BORDADO INGLES 50X70CM - 2 PECAS",
+"unidade": "peça",
+"preco": 15.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5818",
+"descricao": "KIT FRONHA BORDADO INGLES PROVENCE 50X70CM - 2 PECAS",
+"unidade": "peça",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5256",
+"descricao": "KIT TAPETE BANHEIRO POPCORN 2 PECAS ANTIDERRAPANTE",
+"unidade": "peça",
+"preco": 15.99,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5314",
+"descricao": "LA BATIDA TINTO 1,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 30.21,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6304",
+"descricao": "LA PESADA ESTAMPADA 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 19.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6297",
+"descricao": "LACE CHENILLE 002 1,50L 94% POLYESTER 6%ELASTANO",
+"unidade": "kg",
+"preco": 55.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4734",
+"descricao": "LAISE 001 TINTO 1,47L 90% POLYE 10% ALG BORDADO 100%",
+"unidade": "m",
+"preco": 11.44,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5663",
+"descricao": "LENCOL BORDADO SERENA KING 4 PECAS",
+"unidade": "peça",
+"preco": 80.38,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6222",
+"descricao": "LENCOL DE ELASTICO AVULSO CASAL",
+"unidade": "peça",
+"preco": 28.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6224",
+"descricao": "LENCOL DE ELASTICO AVULSO KING",
+"unidade": "peça",
+"preco": 38.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6223",
+"descricao": "LENCOL DE ELASTICO AVULSO QUEEN",
+"unidade": "peça",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6221",
+"descricao": "LENCOL DE ELASTICO AVULSO SOLTEIRO",
+"unidade": "peça",
+"preco": 26.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4270",
+"descricao": "LIGANETE ESTAMPADA 1,60L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 27.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4219",
+"descricao": "LIGANETE ESTAMPADA LINGERIE 1,60L 96% POLYESTER 4%",
+"unidade": "kg",
+"preco": 27.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6029",
+"descricao": "LINEN EMBROIDERY KITCHEN 1,35L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6084",
+"descricao": "LINEN IBIRAPUERA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 13.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5508",
+"descricao": "LINEN PALERMO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5105",
+"descricao": "LINEN SATURNO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5258",
+"descricao": "LINEN SKY 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5877",
+"descricao": "LINEN SORA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5257",
+"descricao": "LINEN URANO 1,42L 100%POLYESTER",
+"unidade": "m",
+"preco": 11.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4103",
+"descricao": "LINHO PURO 1,37L 100% LINHO",
+"unidade": "m",
+"preco": 65.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "2291",
+"descricao": "LINHO SPANDEX TINTO 1,45L 51%VISCO 47%LINHO 2%ELAST",
+"unidade": "m",
+"preco": 15.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "2443",
+"descricao": "LINHO TINTO 1,38L 55% VISCOSE 45% LINHO",
+"unidade": "m",
+"preco": 7.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5179",
+"descricao": "LINHO TINTO CARAIVA 1,38L 55%VISCOSE 45%LINHO",
+"unidade": "m",
+"preco": 6.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5367",
+"descricao": "MALHA COLCHAO JACQUARD 2,20L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.82,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5150",
+"descricao": "MALHA METAL 1,50L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5465",
+"descricao": "MALHA ONDULE 1,50L 98% POLYESTER 2%ELASTANO",
+"unidade": "kg",
+"preco": 22.11,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5340",
+"descricao": "MALHA PRADA SATIN 1,50L 95% POLYESTER 5% ELASTANO",
+"unidade": "kg",
+"preco": 34.33,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5507",
+"descricao": "MALHA PROTETORA DE COLCHAO 2,15L 100%POLYEST/",
+"unidade": "m",
+"preco": 10.22,
+"ipi": 3.25,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4696",
+"descricao": "MALHA SUEDE LINGERIE ESTAMPADA 1,60L 96%POLYES 4%",
+"unidade": "kg",
+"preco": 27.66,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5127",
+"descricao": "MALHA SUEDE LINGERIE RIB 003 1,60L 95%POLYES 5%ELAST",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5194",
+"descricao": "MALHA SUEDE LINGERIE RIB ESTAMPADA 1,60L 95% POLYE 5%",
+"unidade": "kg",
+"preco": 28.77,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4722",
+"descricao": "MALHA SUEDE LINGERIE TINTO 1,60L 97%POLYES 3%ELAST",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 28.88
+}
+]
+},
+{
+"codigo": "4815",
+"descricao": "MALHA SUEDE PIJAMA ESTAMPADA 1,60L 96%POLYES 4%",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4643",
+"descricao": "MALHA SUEDE SUMMER 1,60L 97% POLYE 3%ELAST",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 28.88
+}
+]
+},
+{
+"codigo": "4766",
+"descricao": "MALHA SUEDE SUMMER RIB 003 1,60L 95%POLYES 5%ELAST",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6338",
+"descricao": "MALHA TERMICA 1,60L 92% DE POLIESTER 8% ELASTANO",
+"unidade": "kg",
+"preco": 41.0,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6021",
+"descricao": "MANTA LUMI 180X220CM",
+"unidade": "peça",
+"preco": 27.66,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6311",
+"descricao": "MARSHMALLOW DUBLADO COMFORT 1,60L 90%POLYESTER",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5476",
+"descricao": "MATELADO LEAF ESTAMPADO 2,40L 100% POLYESTER",
+"unidade": "m",
+"preco": 11.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5482",
+"descricao": "MATELADO LEAF TINTO 2,40L 100% POLYESTER",
+"unidade": "m",
+"preco": 11.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5120",
+"descricao": "MATELADO PROTETOR DE COLCHAO 2,10L 100%",
+"unidade": "m",
+"preco": 18.77,
+"ipi": 3.25,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4449",
+"descricao": "MICRO FLUID 1,60L 92% POLYESTER 8% ELASTANO",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6032",
+"descricao": "MICRO FLUID FASHION 1,60L 92%POLYESTER 8%ELASTANO",
+"unidade": "kg",
+"preco": 28.77,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4986",
+"descricao": "MICRO FORRO 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5415",
+"descricao": "MICRO FORRO 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5725",
+"descricao": "MICRO PERCAL 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 5.77
+}
+]
+},
+{
+"codigo": "6313",
+"descricao": "MICRO PERCAL ESTAMPADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5838",
+"descricao": "MICRO PERCAL RAMADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 5.77
+}
+]
+},
+{
+"codigo": "307",
+"descricao": "MICRO SPORT TINTO 1,60L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.97,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4704",
+"descricao": "MICROFIBRA CORTA VENTO W/R 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4927",
+"descricao": "MUSSELINE CREPE 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.1,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5487",
+"descricao": "MUSSELINE CREPE ESTAMPADO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.7,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4878",
+"descricao": "NIGHT GLITTER 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.4,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4916",
+"descricao": "NIGHT LUREX 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.22,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6292",
+"descricao": "NYLON COMFORT DOBBY 1,50L 92%POLIAMIDA 8%ELASTANO",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5929",
+"descricao": "NYLON COMFORT WR 1,50L 88% POLIAMIDA 12% ELASTANO",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4723",
+"descricao": "OXFORD CHECK DOBBY 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5936",
+"descricao": "OXFORD CHECK MADRID 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.6,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4139",
+"descricao": "OXFORD CHECK PREMIUM 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4682",
+"descricao": "OXFORD ESTAMPADO ARTEDECOR 1,47L 100%POLYESTER",
+"unidade": "m",
+"preco": 5.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5545",
+"descricao": "OXFORD ESTAMPADO ETNICO 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "2673",
+"descricao": "OXFORD ESTAMPADO FLORAL 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "1038",
+"descricao": "OXFORD ESTAMPADO MESA 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "2675",
+"descricao": "OXFORD ESTAMPADO NATALINO 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "3058",
+"descricao": "OXFORD SLUB 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 11.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "334",
+"descricao": "OXFORD TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.52,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "1113",
+"descricao": "OXFORD TINTO 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 10.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5863",
+"descricao": "OXFORD TINTO DROP SHINE 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5701",
+"descricao": "OXFORDINE MADRID 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.11,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "845",
+"descricao": "PAETE 6M/M 1,12L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6127",
+"descricao": "PERCAL DECOR ESTAMPADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.44,
+"ipi": null,
+"filiais": [],
+"faixas": []
+},
+{
+"codigo": "4670",
+"descricao": "PERCAL FLEX 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6265",
+"descricao": "PERCAL FLEX DIAMOND ESTAMPADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4852",
+"descricao": "PERCAL FLEX DIAMOND RAMADO 2,80L 100%POLYESTER",
+"unidade": "m",
+"preco": 9.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5372",
+"descricao": "PERCAL FLEX ESTAMPADO RAMADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4743",
+"descricao": "PERCAL FLEX RAMADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4742",
+"descricao": "PERCAL FLEX RAMADO 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5307",
+"descricao": "PERCAL JAZZ ESTAMPADO 2,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5215",
+"descricao": "PERCAL SOFT 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 5.55
+}
+]
+},
+{
+"codigo": "5345",
+"descricao": "PERCAL SOFT RAMADO 2,55L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 5.55
+}
+]
+},
+{
+"codigo": "6099",
+"descricao": "PILLOW TOP PLUME CASAL - 4 UNIDADES",
+"unidade": "peça",
+"preco": 122.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6101",
+"descricao": "PILLOW TOP PLUME KING - 4 UNIDADES",
+"unidade": "peça",
+"preco": 157.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6100",
+"descricao": "PILLOW TOP PLUME QUEEN - 4 UNIDADES",
+"unidade": "peça",
+"preco": 141.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5325",
+"descricao": "PLASTICO TERMICO 1,40L 65%PVC 35%POLIPROPILENO P/",
+"unidade": "m",
+"preco": 4.22,
+"ipi": 9.75,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5029",
+"descricao": "PLASTICO TERMICO PRIME 1,40L 70%PVC 30%POLIPROPIL",
+"unidade": "m",
+"preco": 4.88,
+"ipi": 9.75,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5371",
+"descricao": "POLY NIGHT ESTAMPADO RAMADO 2,10L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5413",
+"descricao": "POLY STAR FLEX ESTAMPADO RAMADO 2,40L 100%",
+"unidade": "m",
+"preco": 3.5,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5598",
+"descricao": "POLY STAR FLEX TINTO RAMADO 2,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 5000.0,
+"cores": "0/100",
+"preco": 3.88
+}
+]
+},
+{
+"codigo": "1540",
+"descricao": "POLY STAR TINTO 2,25L 100% POLIESTER",
+"unidade": "m",
+"preco": 4.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 5000.0,
+"cores": "0/100",
+"preco": 3.88
+}
+]
+},
+{
+"codigo": "2846",
+"descricao": "POLY STAR TINTO RAMADO 2,25L 100% POLYESTER",
+"unidade": "m",
+"preco": 4.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 5000.0,
+"cores": "0/100",
+"preco": 3.99
+}
+]
+},
+{
+"codigo": "368",
+"descricao": "POLY TAFETA 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 1.76,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "732",
+"descricao": "POLY VOIL 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/205",
+"preco": 5.33
+},
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 5.33
+}
+]
+},
+{
+"codigo": "1993",
+"descricao": "POLY VOIL CHECK 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "371",
+"descricao": "POLYFIL TINTO 1,47L 65% POLYESTER 35% ALGODAO",
+"unidade": "m",
+"preco": 6.6,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 6.01
+}
+]
+},
+{
+"codigo": "404",
+"descricao": "PRADA 1,50L 96% POLYESTER 4% ELASTANO",
+"unidade": "m",
+"preco": 9.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5219",
+"descricao": "RAYON POPLIN AIRJET 1,50L 100% VISCOSE",
+"unidade": "m",
+"preco": 7.7,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4851",
+"descricao": "RAYON SENSORIALLE TWILL 1,50L 92% VISCOSE 8%",
+"unidade": "m",
+"preco": 10.55,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5135",
+"descricao": "RAYON SLUB AIRJET 1,50L 100% VISCOSE",
+"unidade": "m",
+"preco": 8.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "3949",
+"descricao": "RENDA CORD METALIC 1,30L 100% POLYESTER",
+"unidade": "m",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5637",
+"descricao": "RENDA GLITTER HEAVY 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 13.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4860",
+"descricao": "RENDA GUIPIR FASHION 1,30L 100%POLYESTER",
+"unidade": "m",
+"preco": 21.0,
+"ipi": null,
+"filiais": [],
+"faixas": []
+},
+{
+"codigo": "4448",
+"descricao": "RENDA LONDON 3D 1,30L 100% POLYESTER",
+"unidade": "m",
+"preco": 23.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4488",
+"descricao": "RENDA NICE 1,25L 100% POLYESTER",
+"unidade": "m",
+"preco": 14.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5798",
+"descricao": "RENDA VITORIANA 1,50L 95% POLYESTER 5% ELASTANO",
+"unidade": "kg",
+"preco": 47.66,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5024",
+"descricao": "ROPE LACE 018 1,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 34.9,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5023",
+"descricao": "ROPE LACE BONDED 018 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 9.9,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5221",
+"descricao": "SALINA TINTO 1,50L 96% POLYESTER 4% ELASTANO",
+"unidade": "m",
+"preco": 4.8,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": [
+{
+"minimo": 2000.0,
+"cores": "0/200",
+"preco": 4.44
+},
+{
+"minimo": 2000.0,
+"cores": "0/100",
+"preco": 4.44
+}
+]
+},
+{
+"codigo": "5704",
+"descricao": "SARJA UTILITY 1,60L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.75,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "2505",
+"descricao": "SATIN JACQUARD 1,47L 100% POLYESTER",
+"unidade": "m",
+"preco": 5.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5499",
+"descricao": "SCUBA CREPE TINTO 1,60L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 27.23,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4025",
+"descricao": "SCUBA SUEDE 1,50L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 39.77,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "2236",
+"descricao": "SCUBA TINTO 1,50L 94% POLYESTER 6% ELASTANO",
+"unidade": "kg",
+"preco": 28.77,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6267",
+"descricao": "SILK CHIFFON TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.66,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "2089",
+"descricao": "SOFT ESTAMPADO 1,60L 100% POLIESTER",
+"unidade": "kg",
+"preco": 29.88,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "1399",
+"descricao": "SOFT LISO 1,60L 100% POLYESTER",
+"unidade": "kg",
+"preco": 28.33,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4394",
+"descricao": "SPANGLE 072 1,30L 98%POLYE 2%ELAST BORD 100%POLYE E",
+"unidade": "m",
+"preco": 16.55,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5147",
+"descricao": "SUEDE CRUSHED 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5338",
+"descricao": "SUEDE GEOMETRICO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5103",
+"descricao": "SUEDE HOLLAND 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.1,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5351",
+"descricao": "SUEDE HOLLAND DUBLADO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6315",
+"descricao": "SUEDE HOLLAND LEAF 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.62,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5224",
+"descricao": "SUEDE HOLLAND PREMIUM 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.33,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5220",
+"descricao": "SUEDE PENA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4977",
+"descricao": "SUEDE STRIPE 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.99,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 3000.0,
+"cores": "0/100",
+"preco": 6.33
+}
+]
+},
+{
+"codigo": "5182",
+"descricao": "SUEDE STRIPE MATTRESS RAMADO 2,10L 100% POLYESTER",
+"unidade": "m",
+"preco": 8.19,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": [
+{
+"minimo": 3000.0,
+"cores": "0/100",
+"preco": 7.11
+}
+]
+},
+{
+"codigo": "4169",
+"descricao": "SUNSHINE BONDED 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.22,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5431",
+"descricao": "TAFETA JACQUARD 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 6.92,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5656",
+"descricao": "TAFETA SILK 1,45L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.72,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5749",
+"descricao": "TAPETE BOX CRISTAL 35X65CM DECORACAO",
+"unidade": "peça",
+"preco": 3.88,
+"ipi": 9.75,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6213",
+"descricao": "TAPETE CAPACHO SLIM 40CMX60CM",
+"unidade": "peça",
+"preco": 5.54,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6214",
+"descricao": "TAPETE CAPACHO SLIM 50CMX70CM",
+"unidade": "peça",
+"preco": 8.0,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5743",
+"descricao": "TAPETE CAPACHO SLIM 50CMX70CM SUPER100%POLIES",
+"unidade": "peça",
+"preco": 8.22,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5346",
+"descricao": "TAPETE CAPACHO WELCOME 38X58CM DECORACAO",
+"unidade": "peça",
+"preco": 6.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5773",
+"descricao": "TAPETE CAPACHO WELCOME 50X70CM DECORACAO",
+"unidade": "peça",
+"preco": 9.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6151",
+"descricao": "TAPETE CAPACHO WELCOME GOLD 38X58CM DECORACAO",
+"unidade": "peça",
+"preco": 6.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6152",
+"descricao": "TAPETE CAPACHO WELCOME GOLD 50X70CM DECORACAO",
+"unidade": "peça",
+"preco": 9.88,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5343",
+"descricao": "TAPETE COMFORT FLEECE 45X65CM DECORACAO",
+"unidade": "peça",
+"preco": 11.66,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5944",
+"descricao": "TAPETE DE BOX PEZINHO 002 33X63CM",
+"unidade": "peça",
+"preco": 7.22,
+"ipi": 9.75,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5945",
+"descricao": "TAPETE DE BOX PEZINHO 003 33X63CM",
+"unidade": "peça",
+"preco": 7.22,
+"ipi": 9.75,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5974",
+"descricao": "TAPETE DE SALA KAIRO 001 - 140X200CM DECORACAO",
+"unidade": "peça",
+"preco": 135.44,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5975",
+"descricao": "TAPETE DE SALA KAIRO 001 - 200X240CM DECORACAO",
+"unidade": "peça",
+"preco": 216.56,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5977",
+"descricao": "TAPETE DE SALA KAIRO 002 - 140X200CM DECORACAO",
+"unidade": "peça",
+"preco": 135.44,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5978",
+"descricao": "TAPETE DE SALA KAIRO 002 - 200X240CM DECORACAO",
+"unidade": "peça",
+"preco": 216.56,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5445",
+"descricao": "TAPETE DUE POP 40X60CM DECORACAO",
+"unidade": "peça",
+"preco": 15.05,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5981",
+"descricao": "TAPETE DUNAS 001 - 50X100CM DECORAÇÃO",
+"unidade": "peça",
+"preco": 27.67,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5979",
+"descricao": "TAPETE DUNAS 001 - 50X70CM DECORAÇÃO",
+"unidade": "peça",
+"preco": 20.22,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5980",
+"descricao": "TAPETE DUNAS 002 - 50X70CM DECORAÇÃO",
+"unidade": "peça",
+"preco": 20.22,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5919",
+"descricao": "TAPETE FUGARI 140X200CM DECORACAO",
+"unidade": "peça",
+"preco": 81.0,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5247",
+"descricao": "TAPETE POP SHINE 45X65CM DECORACAO",
+"unidade": "peça",
+"preco": 17.38,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6320",
+"descricao": "TAPETE POPCORN 38X58CM 85UN. ANTIDERRAPANTE",
+"unidade": "peça",
+"preco": 8.33,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5329",
+"descricao": "TAPETE POPCORN 50X70CM ANTIDERRAPANTE DECORACAO",
+"unidade": "peça",
+"preco": 12.11,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5488",
+"descricao": "TAPETE ROMA 100X140CM DECORACAO",
+"unidade": "peça",
+"preco": 41.0,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5389",
+"descricao": "TAPETE ROMA 140X200CM DECORACAO",
+"unidade": "peça",
+"preco": 68.77,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5272",
+"descricao": "TAPETE SHAGGY MESCLA 140X200CM DECORAÇAO",
+"unidade": "peça",
+"preco": 60.55,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5869",
+"descricao": "TAPETE SHAGGY MESCLA 200X240CM DECORACAO",
+"unidade": "peça",
+"preco": 85.93,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6180",
+"descricao": "TAPETE SOLARI 40X60CM DECORACAO",
+"unidade": "peça",
+"preco": 6.11,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5364",
+"descricao": "TAPETE VELVET 140X200CM DECORACAO",
+"unidade": "peça",
+"preco": 55.88,
+"ipi": 6.5,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5090",
+"descricao": "TELA SPORT 1,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6202",
+"descricao": "TOALHA BANHAO JACQUARD ATENAS 80X150CM",
+"unidade": "peça",
+"preco": 15.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6212",
+"descricao": "TOALHA BANHAO WAVE 80X150CM",
+"unidade": "peça",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6211",
+"descricao": "TOALHA DE BANHO WAVE 70X140CM",
+"unidade": "peça",
+"preco": 27.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6203",
+"descricao": "TOALHA DE ROSTO JACQUARD ATENAS 45X70CM",
+"unidade": "peça",
+"preco": 5.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6210",
+"descricao": "TOALHA DE ROSTO WAVE 50X70CM",
+"unidade": "peça",
+"preco": 11.66,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6253",
+"descricao": "TOALHA GAIA 70X140CM",
+"unidade": "peça",
+"preco": 12.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6254",
+"descricao": "TOALHA IRIS 70X140CM",
+"unidade": "peça",
+"preco": 12.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6201",
+"descricao": "TOALHA JACQUARD ATENAS 70X140CM - 100PCS",
+"unidade": "peça",
+"preco": 12.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "657",
+"descricao": "TRICOLINE C/ELASTANO FIO 40X40 1,47L 97%ALGOD 3%ELAST",
+"unidade": "m",
+"preco": 12.11,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "1919",
+"descricao": "TRICOLINE FIO TINTO 1,47L 100% ALGODAO",
+"unidade": "m",
+"preco": 15.77,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4476",
+"descricao": "TULLE ARMACAO 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 3.22,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5543",
+"descricao": "TULLE EXPLOSAO 1,50L 100% POLIAMIDA",
+"unidade": "m",
+"preco": 8.8,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4724",
+"descricao": "TULLE FLEX DOTS 007 1,50L 100% POLYESTER",
+"unidade": "kg",
+"preco": 35.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4658",
+"descricao": "TULLE FLEX ESTAMPADO 1,60L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 36.55,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "4599",
+"descricao": "TULLE FLEX TINTO 1,60L 96% POLYESTER 4% ELASTANO",
+"unidade": "kg",
+"preco": 33.22,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/200",
+"preco": 31.0
+},
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 31.0
+}
+]
+},
+{
+"codigo": "4405",
+"descricao": "TULLE GLITTER 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 2.76,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "3961",
+"descricao": "TULLE SHINE 3,20L 100% POLIESTER",
+"unidade": "m",
+"preco": 3.02,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "4952",
+"descricao": "TULLE SPANDEX STRIPES 1,50L 97% POLYESTER 3%",
+"unidade": "kg",
+"preco": 37.66,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5879",
+"descricao": "TULLE SUBLIME 1,60L 100% POLYESTER",
+"unidade": "m",
+"preco": 2.91,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "669",
+"descricao": "TWO WAY SPAN 1,50L 96% POLYE 4% ELAST",
+"unidade": "m",
+"preco": 9.44,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "5009",
+"descricao": "VELBOA TINTO 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 7.66,
+"ipi": null,
+"filiais": [
+"ES",
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6087",
+"descricao": "VELUDO AMAZÔNIA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.11,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5695",
+"descricao": "VELUDO CORDUROY 8 CANAIS 1,50L 98%POLYESTER 2%",
+"unidade": "m",
+"preco": 15.44,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "6295",
+"descricao": "VELUDO CRISTAL SPANGLE 1,30L 96%POLYE 4%ELAST BORD",
+"unidade": "m",
+"preco": 22.11,
+"ipi": null,
+"filiais": [
+"ES"
+],
+"faixas": []
+},
+{
+"codigo": "6086",
+"descricao": "VELUDO SERTAO 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6014",
+"descricao": "VELUDO VENEZA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.77,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5509",
+"descricao": "VELVET CLOUD 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 12.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6088",
+"descricao": "VELVET NORONHA 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 13.55,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "6085",
+"descricao": "VELVET VEREDAS 1,42L 100% POLYESTER",
+"unidade": "m",
+"preco": 18.0,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "5200",
+"descricao": "VERONA TWILL SPANDEX 1,50L 95% POLYESTER 5% ELASTANO",
+"unidade": "m",
+"preco": 6.83,
+"ipi": null,
+"filiais": [
+"ES",
+"SC"
+],
+"faixas": [
+{
+"minimo": 1000.0,
+"cores": "0/200",
+"preco": 6.56
+},
+{
+"minimo": 1000.0,
+"cores": "0/100",
+"preco": 6.56
+}
+]
+},
+{
+"codigo": "4904",
+"descricao": "VOIL ALIA EMBROIDERY 2,80L 100% POLYESTER",
+"unidade": "m",
+"preco": 13.22,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4699",
+"descricao": "VOIL FLAME 3,00L 100% POLYESTER",
+"unidade": "m",
+"preco": 11.44,
+"ipi": null,
+"filiais": [
+"FL"
+],
+"faixas": []
+},
+{
+"codigo": "4465",
+"descricao": "ZIBELINE 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 10.9,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+},
+{
+"codigo": "5870",
+"descricao": "ZIBELINE LIQUID 1,50L 100% POLYESTER",
+"unidade": "m",
+"preco": 10.9,
+"ipi": null,
+"filiais": [
+"SC"
+],
+"faixas": []
+}
+]
+}

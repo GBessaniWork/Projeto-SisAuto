@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { salvarPedido } from "@/lib/acoes/pedidos";
 import { reais, totalComDesconto } from "@/lib/regras";
+import { CATALOGO, artigoPorCodigo, artigoPorNome, nomeFilialTabela, ondeFica, textoFaixa, type ArtigoCatalogo } from "@/lib/catalogo";
 import type { Cliente, Filial, ItemPedido, PedidoDetalhe } from "@/lib/tipos";
 
 type Cor = { cor: string; qtd: string };
@@ -68,7 +69,22 @@ export default function FormPedido({
   }
 
   function mudarArtigo(i: number, campo: "codigo" | "descricao" | "unidade" | "preco", valor: string) {
-    setArtigos((l) => l.map((a, n) => (n === i ? { ...a, [campo]: valor } : a)));
+    // Código ou nome da tabela da Euro preenchem o resto sozinhos.
+    const achado: ArtigoCatalogo | undefined =
+      campo === "codigo" ? artigoPorCodigo(valor) : campo === "descricao" ? artigoPorNome(valor) : undefined;
+    setArtigos((l) =>
+      l.map((a, n) => {
+        if (n !== i) return a;
+        const novo = { ...a, [campo]: valor };
+        if (achado) {
+          novo.codigo = achado.codigo;
+          novo.descricao = achado.descricao;
+          novo.unidade = achado.unidade;
+          if (achado.preco != null) novo.preco = achado.preco.toFixed(2).replace(".", ",");
+        }
+        return novo;
+      }),
+    );
   }
   function mudarCor(i: number, j: number, campo: keyof Cor, valor: string) {
     setArtigos((l) =>
@@ -170,14 +186,23 @@ export default function FormPedido({
       </section>
 
       <h2>Itens</h2>
+      <datalist id="catalogo-codigos">
+        {CATALOGO.map((c) => <option key={c.codigo} value={c.codigo} label={c.descricao} />)}
+      </datalist>
+      <datalist id="catalogo-nomes">
+        {CATALOGO.map((c) => <option key={c.codigo} value={c.descricao} />)}
+      </datalist>
       {artigos.map((a, i) => {
         const qtdArtigo = a.cores.reduce((t, c) => t + numero(c.qtd), 0);
+        const daTabela = artigoPorCodigo(a.codigo);
+        const foraDaFilial =
+          daTabela && filial && daTabela.filiais.length > 0 && !daTabela.filiais.some((f) => nomeFilialTabela(f) === filial.nome);
         return (
           <section key={i} className="cartao">
             <div className="duas">
               <label className="campo">
                 Código do artigo
-                <input value={a.codigo} onChange={(e) => mudarArtigo(i, "codigo", e.target.value)} inputMode="numeric" required />
+                <input value={a.codigo} onChange={(e) => mudarArtigo(i, "codigo", e.target.value)} list="catalogo-codigos" inputMode="numeric" autoComplete="off" required />
               </label>
               <label className="campo">
                 Unidade
@@ -190,8 +215,21 @@ export default function FormPedido({
             </div>
             <label className="campo">
               Artigo
-              <input value={a.descricao} onChange={(e) => mudarArtigo(i, "descricao", e.target.value)} placeholder="Ex.: Felpudo Premium" />
+              <input value={a.descricao} onChange={(e) => mudarArtigo(i, "descricao", e.target.value)} list="catalogo-nomes" autoComplete="off" placeholder="Digite o código ou o nome" />
             </label>
+            {daTabela && (
+              <div className="detalhe">
+                Tabela: {daTabela.preco != null ? `${reais(daTabela.preco)}/${daTabela.unidade}` : "—"} · fica em {ondeFica(daTabela)}
+                {daTabela.faixas.map((f, k) => (
+                  <div key={k}>{textoFaixa(f, daTabela.unidade)}: {f.preco != null ? reais(f.preco) : "—"}</div>
+                ))}
+              </div>
+            )}
+            {foraDaFilial && (
+              <p className="aviso" style={{ margin: 0 }}>
+                Este artigo fica em {ondeFica(daTabela)}, não na {filial!.nome}. Itens de filiais diferentes vão em pedidos separados.
+              </p>
+            )}
             <label className="campo">
               Preço de tabela (R$ por {a.unidade})
               <input inputMode="decimal" value={a.preco} onChange={(e) => mudarArtigo(i, "preco", e.target.value)} placeholder="0,00" />

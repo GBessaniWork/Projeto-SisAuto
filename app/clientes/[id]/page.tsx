@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BotaoExcluirCliente from "@/components/BotaoExcluirCliente";
 import Status from "@/components/Status";
 import { listarClientes, listarPedidos, modoDemo } from "@/lib/dados";
 import { MINIMO_COM_DESCONTO, MINIMO_TABELA_CHEIA, reais, dataCurta } from "@/lib/regras";
@@ -68,6 +69,12 @@ export default async function PaginaCliente({ params }: { params: Promise<{ id: 
           <p className="sub" style={{ margin: 0 }}>Nenhum pedido ainda.</p>
         )}
       </section>
+
+      {!modoDemo() && (
+        <section style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
+          <BotaoExcluirCliente id={c.id} nome={c.contato ? `${c.contato} (${c.empresa})` : c.empresa} />
+        </section>
+      )}
     </>
   );
 }
