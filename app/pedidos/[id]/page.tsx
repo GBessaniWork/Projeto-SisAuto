@@ -4,9 +4,21 @@ import Status from "@/components/Status";
 import { avancarStatus, cancelarPedido } from "@/lib/acoes/pedidos";
 import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
 import { dataCurta, proximoPasso, reais } from "@/lib/regras";
-import { nomeStatus, PROXIMO_STATUS } from "@/lib/tipos";
+import { nomeStatus, PROXIMO_STATUS, type ItemPedido } from "@/lib/tipos";
 
 export const dynamic = "force-dynamic";
+
+function agruparPorArtigo(itens: ItemPedido[]) {
+  const mapa = new Map<string, { chave: string; codigo: string; descricao: string | null; unidade: string; preco: number; qtd: number; cores: { cor: string | null; qtd: number }[] }>();
+  for (const i of itens) {
+    const chave = [i.codigo, i.descricao ?? "", i.unidade ?? "", i.precoUnitario].join("|");
+    const g = mapa.get(chave) ?? { chave, codigo: i.codigo, descricao: i.descricao, unidade: i.unidade ?? "", preco: i.precoUnitario, qtd: 0, cores: [] };
+    g.qtd += i.quantidade;
+    g.cores.push({ cor: i.cor, qtd: i.quantidade });
+    mapa.set(chave, g);
+  }
+  return [...mapa.values()];
+}
 
 const ACAO: Record<string, string> = {
   rascunho: "Marcar prévia como enviada",
@@ -71,14 +83,19 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h2>Itens</h2>
         {p.itens.length === 0 && <p className="sub" style={{ margin: 0 }}>Sem itens.</p>}
-        {p.itens.map((i, n) => (
-          <div key={i.id ?? n} className="cartao">
+        {agruparPorArtigo(p.itens).map((g) => (
+          <div key={g.chave} className="cartao">
             <div className="linha">
-              <span className="nome">{i.descricao || `Código ${i.codigo}`}</span>
-              <span className="valor">{reais(i.quantidade * i.precoUnitario * (1 - p.desconto / 100))}</span>
+              <span className="nome">{g.descricao || `Código ${g.codigo}`}</span>
+              <span className="valor">{reais(g.qtd * g.preco * (1 - p.desconto / 100))}</span>
             </div>
             <div className="detalhe">
-              Cód. {i.codigo}{i.cor ? ` · Cor ${i.cor}` : ""} · {String(i.quantidade).replace(".", ",")} {i.unidade ?? ""} × {reais(i.precoUnitario)}
+              Cód. {g.codigo} · {String(g.qtd).replace(".", ",")} {g.unidade} × {reais(g.preco)}
+            </div>
+            <div className="tags">
+              {g.cores.map((c, n) => (
+                <span key={n} className="tag">{c.cor ? `Cor ${c.cor}` : "Sem cor"}: {String(c.qtd).replace(".", ",")}</span>
+              ))}
             </div>
           </div>
         ))}
