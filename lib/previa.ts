@@ -8,6 +8,7 @@ export type Previa = {
   cliente: string | null; // razão social, sem o código do portal
   codigoCliente: string | null;
   prazo: string | null;
+  deposito: "Matriz" | "Filial ES" | "Filial SC" | null; // de qual depósito da Euro é o pedido
   cnpj: string | null;
   endereco: string | null;
   bairro: string | null;
@@ -98,7 +99,7 @@ function depoisDe(linha: Celula[], rotulo: string): string | null {
 export function lerPrevia(pdf: Buffer): Previa {
   const linhas = linhasDoPdf(pdf);
   const previa: Previa = {
-    cliente: null, codigoCliente: null, prazo: null, cnpj: null, endereco: null, bairro: null,
+    cliente: null, codigoCliente: null, prazo: null, deposito: null, cnpj: null, endereco: null, bairro: null,
     cidade: null, uf: null, telefone: null, email: null, itens: [], total: null,
   };
   let cabecalho = true; // dados do cliente vêm antes da tabela de itens
@@ -107,8 +108,10 @@ export function lerPrevia(pdf: Buffer): Previa {
   let descricaoPendente = "";
   const artigos = new Map<string, { codigo: string; descricao: string; unidade: string }>();
 
+  const topo: string[] = []; // textos do topo (dados da Eurotextil), antes do cliente
   for (const l of linhas) {
     const textos = l.map((c) => c.texto);
+    if (!previa.cliente && !textos.some((t) => t.startsWith("Razao Social"))) topo.push(...textos);
     if (textos[0] === "Item") cabecalho = false;
     if (cabecalho && previa.cliente) {
       const campos: [keyof Previa, string][] = [
@@ -202,5 +205,20 @@ export function lerPrevia(pdf: Buffer): Previa {
       it.unidade = a.unidade || it.unidade;
     }
   }
+  previa.deposito = depositoDoTopo(topo.join(" "));
   return previa;
+}
+
+// O topo do PDF diz qual empresa da Euro emitiu: "1 - MATRIZ ESPÍRITO SANTO" no pedido,
+// ou endereço e CNPJ na prévia (05.038.925/0001-45 = Matriz, em Vila Velha/ES).
+export function depositoDoTopo(texto: string): Previa["deposito"] {
+  const t = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  if (/FILIAL\W+(SANTA CATARINA|SC)\b/.test(t)) return "Filial SC";
+  if (/FILIAL\W+(ESPIRITO SANTO|ES)\b/.test(t)) return "Filial ES";
+  if (/\bMATRIZ\b/.test(t) || t.includes("05.038.925/0001-45")) return "Matriz";
+  if (t.includes("05.038.925/")) {
+    if (/ - SC\b|\/SC\b| SC CEP|SANTA CATARINA/.test(t)) return "Filial SC";
+    if (/ - ES\b|\/ES\b|ESPIRITO SANTO/.test(t)) return "Filial ES";
+  }
+  return null;
 }
