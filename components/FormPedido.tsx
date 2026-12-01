@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { salvarPedido } from "@/lib/acoes/pedidos";
-import { reais, totalComDesconto } from "@/lib/regras";
+import { importarPrevia } from "@/lib/acoes/previa";
+import type { Previa } from "@/lib/previa";
+import { precoComDesconto, reais, totalComDesconto } from "@/lib/regras";
 import { CATALOGO, artigoPorCodigo, artigoPorNome, nomeFilialTabela, ondeFica, textoFaixa, type ArtigoCatalogo } from "@/lib/catalogo";
 import type { Cliente, Filial, ItemPedido, PedidoDetalhe } from "@/lib/tipos";
 
@@ -65,6 +67,104 @@ export default function FormPedido({
     setFocar(null);
   }, [focar, artigos]);
   const [salvando, iniciar] = useTransition();
+
+  const [importando, setImportando] = useState(false);
+  const [resumoImport, setResumoImport] = useState<string[] | null>(null);
+
+  async function lerPdf(arquivo: File | undefined) {
+    if (!arquivo) return;
+    setImportando(true);
+    setResumoImport(null);
+    const f = new FormData();
+    f.append("pdf", arquivo);
+    const r = await importarPrevia(f);
+    setImportando(false);
+    if ("erro" in r) {
+      setResumoImport([r.erro]);
+      return;
+    }
+    aplicarPrevia(r);
+  }
+
+  function aplicarPrevia(p: Previa) {
+    const avisos: string[] = [];
+    // Cliente: compara a razão social do PDF com a empresa cadastrada.
+    const limpar = (t: string) => t.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    const alvo = p.cliente ? limpar(p.cliente) : "";
+    const achado = alvo
+      ? clientes.find((c) => limpar(c.empresa) === alvo) ??
+        clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
+      : undefined;
+    let d = numero(desconto);
+    if (achado) {
+      setClienteId(achado.id);
+      d = achado.desconto;
+      setPagamento(achado.formaPagamento ?? "");
+    } else if (p.cliente) {
+      avisos.push(`Cliente "${p.cliente}" não está cadastrado. Escolha o cliente na lista.`);
+    }
+    if (p.prazo) {
+      setPrazo(p.prazo);
+      if (!achado?.formaPagamento && /^\d+(\/\d+)*$/.test(p.prazo)) setPagamento("Boleto");
+    }
+
+    // Desconto: confere se o preço do PDF bate com tabela menos o desconto do cliente.
+    const bate = (dd: number) =>
+      p.itens.every((i) => {
+        const t = artigoPorCodigo(i.codigo)?.preco;
+        return t == null || Math.abs(precoComDesconto(t, dd) - i.valorUnitario) <= 0.005;
+      });
+    if (!bate(d)) {
+      const comTabela = p.itens.find((i) => artigoPorCodigo(i.codigo)?.preco);
+      const t = comTabela ? artigoPorCodigo(comTabela.codigo)!.preco! : 0;
+      const calc = t ? Math.round((1 - comTabela!.valorUnitario / t) * 100) : d;
+      if (calc !== d && bate(calc)) d = calc;
+    }
+    setDesconto(String(d));
+
+    // Artigos: um por código, com as cores embaixo.
+    const novos: Artigo[] = [];
+    const diferentes: string[] = [];
+    const siglas = new Set<string>();
+    for (const i of p.itens) {
+      let a = novos.find((x) => x.codigo === i.codigo);
+      if (!a) {
+        const cat = artigoPorCodigo(i.codigo);
+        const tabelaBate = cat?.preco != null && Math.abs(precoComDesconto(cat.preco, d) - i.valorUnitario) <= 0.005;
+        // Sem tabela (ou preço especial): acha o preço de tabela que, com o desconto, dá o valor do PDF.
+        const base = Math.round((i.valorUnitario / (1 - d / 100)) * 100) / 100;
+        const preco = tabelaBate
+          ? cat!.preco!
+          : [0, -0.01, 0.01, -0.02, 0.02].map((x) => Math.round((base + x) * 100) / 100).find((v) => Math.abs(precoComDesconto(v, d) - i.valorUnitario) <= 0.005) ?? base;
+        if (cat?.preco != null && !tabelaBate) diferentes.push(i.codigo);
+        cat?.filiais.forEach((f) => siglas.add(f));
+        a = {
+          codigo: i.codigo,
+          descricao: cat?.descricao ?? i.descricao,
+          unidade: cat?.unidade ?? ({ MT: "m", KG: "kg", UN: "peça" } as Record<string, string>)[i.unidade] ?? "peça",
+          preco: preco.toFixed(2).replace(".", ","),
+          cores: [],
+        };
+        novos.push(a);
+      }
+      a.cores.push({ cor: i.cor, qtd: String(i.quantidade).replace(".", ",") });
+    }
+    setArtigos(novos);
+
+    // Filial: se todos os artigos ficam numa filial só, já escolhe ela.
+    if (siglas.size === 1) {
+      const nome = nomeFilialTabela([...siglas][0]);
+      const f = filiais.find((x) => x.nome === nome);
+      if (f) setFilialId(f.id);
+    }
+
+    const totalPdf = p.total ?? p.itens.reduce((t, i) => t + i.quantidade * i.valorUnitario, 0);
+    avisos.unshift(
+      `Importei ${novos.length} artigo(s) e ${p.itens.length} cor(es) do PDF${achado ? ` de ${achado.contato ?? achado.empresa}` : ""}, com ${d}% de desconto. Total no PDF: ${reais(totalPdf)}.`,
+    );
+    if (diferentes.length) avisos.push(`Preço diferente da tabela de hoje nos artigos ${diferentes.join(", ")}: usei o preço do PDF.`);
+    setResumoImport(avisos);
+  }
 
   function escolherCliente(id: string) {
     setClienteId(id);
@@ -166,6 +266,30 @@ export default function FormPedido({
 
   return (
     <form onSubmit={enviar} className="form">
+      {!pedido && (
+        <section className="cartao" style={{ gap: 8 }}>
+          <label className="botao-sec" style={{ cursor: "pointer" }}>
+            {importando ? "Lendo o PDF…" : "Importar PDF da prévia do portal"}
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              style={{ display: "none" }}
+              disabled={importando}
+              onChange={(e) => {
+                lerPdf(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </label>
+          {resumoImport ? (
+            resumoImport.map((t, k) => (
+              <p key={k} className={k === 0 ? "detalhe" : "aviso"} style={{ margin: 0 }}>{t}</p>
+            ))
+          ) : (
+            <span className="detalhe">Preenche cliente, prazo, artigos, cores, quantidades e preços sozinho.</span>
+          )}
+        </section>
+      )}
       <section className="cartao">
         <label className="campo">
           Cliente
@@ -256,7 +380,7 @@ export default function FormPedido({
               <label className="campo">
                 {desc > 0 ? `Cliente, com ${desconto}%` : "Cliente (tabela cheia)"}
                 <input
-                  value={a.preco ? reais(numero(a.preco) * (1 - desc / 100)).replace("R$", "").trim() : ""}
+                  value={a.preco ? reais(precoComDesconto(numero(a.preco), desc)).replace("R$", "").trim() : ""}
                   readOnly
                   tabIndex={-1}
                   className="so-leitura"
@@ -319,7 +443,7 @@ export default function FormPedido({
             <div className="linha">
               <span className="detalhe">
                 {a.cores.filter((c) => numero(c.qtd) > 0).length} cor(es) · {String(qtdArtigo).replace(".", ",")} {a.unidade} ·{" "}
-                {reais(qtdArtigo * numero(a.preco) * (1 - desc / 100))}
+                {reais(qtdArtigo * precoComDesconto(numero(a.preco), desc))}
               </span>
               {artigos.length > 1 && (
                 <button type="button" className="botao-sec" onClick={() => removerArtigo(i)}>Remover artigo</button>

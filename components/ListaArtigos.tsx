@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { buscarArtigos, ondeFica, textoFaixa } from "@/lib/catalogo";
-import { reais } from "@/lib/regras";
+import { precoComDesconto, reais } from "@/lib/regras";
 
 export default function ListaArtigos() {
   const [termo, setTermo] = useState("");
@@ -33,7 +33,7 @@ export default function ListaArtigos() {
             <div>{a.descricao}</div>
             <div className="detalhe">
               Fica em: {ondeFica(a)}
-              {desc > 0 && a.preco != null && ` · com ${desconto}%: ${reais(a.preco * (1 - desc / 100))}`}
+              {desc > 0 && a.preco != null && ` · com ${desconto}%: ${reais(precoComDesconto(a.preco, desc))}`}
               {a.ipi ? ` · IPI ${String(a.ipi).replace(".", ",")}%` : ""}
             </div>
             {a.faixas.map((f, i) => (
