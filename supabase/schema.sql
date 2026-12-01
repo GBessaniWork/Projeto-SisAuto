@@ -143,3 +143,8 @@ create policy "do pedido" on notas_fiscais for all
 create policy "do pedido" on historico_status for all
   using (exists (select 1 from pedidos p where p.id = pedido_id and p.representante_id = auth.uid()))
   with check (exists (select 1 from pedidos p where p.id = pedido_id and p.representante_id = auth.uid()));
+
+-- Acesso pelo site (usuários logados). O RLS acima continua decidindo o que cada um vê.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
