@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { salvarPedido } from "@/lib/acoes/pedidos";
 import { reais, totalComDesconto } from "@/lib/regras";
 import { CATALOGO, artigoPorCodigo, artigoPorNome, nomeFilialTabela, ondeFica, textoFaixa, type ArtigoCatalogo } from "@/lib/catalogo";
@@ -56,6 +56,14 @@ export default function FormPedido({
   const [obs, setObs] = useState(pedido?.observacoes ?? "");
   const [artigos, setArtigos] = useState<Artigo[]>(pedido?.itens.length ? agrupar(pedido.itens) : [artigoVazio()]);
   const [erro, setErro] = useState<string | null>(null);
+  // Campo que deve receber o cursor depois de criar uma cor ou um artigo novo.
+  const [focar, setFocar] = useState<string | null>(null);
+  useEffect(() => {
+    if (!focar) return;
+    const el = document.querySelector<HTMLInputElement>(`[data-foco="${focar}"]`);
+    el?.focus();
+    setFocar(null);
+  }, [focar, artigos]);
   const [salvando, iniciar] = useTransition();
 
   function escolherCliente(id: string) {
@@ -92,12 +100,14 @@ export default function FormPedido({
     );
   }
   function adicionarCor(i: number) {
+    setFocar(`cor-${i}-${artigos[i].cores.length}`);
     setArtigos((l) => l.map((a, n) => (n === i ? { ...a, cores: [...a.cores, corVazia()] } : a)));
   }
   function removerCor(i: number, j: number) {
     setArtigos((l) => l.map((a, n) => (n === i ? { ...a, cores: a.cores.filter((_, m) => m !== j) } : a)));
   }
   function adicionarArtigo() {
+    setFocar(`codigo-${artigos.length}`);
     setArtigos((l) => [...l, artigoVazio()]);
   }
   function removerArtigo(i: number) {
@@ -202,7 +212,7 @@ export default function FormPedido({
             <div className="duas">
               <label className="campo">
                 Código do artigo
-                <input value={a.codigo} onChange={(e) => mudarArtigo(i, "codigo", e.target.value)} list="catalogo-codigos" inputMode="numeric" autoComplete="off" required />
+                <input value={a.codigo} onChange={(e) => mudarArtigo(i, "codigo", e.target.value)} list="catalogo-codigos" data-foco={`codigo-${i}`} inputMode="numeric" autoComplete="off" required />
               </label>
               <label className="campo">
                 Unidade
@@ -243,9 +253,25 @@ export default function FormPedido({
               </div>
               {a.cores.map((c, j) => (
                 <div key={j} className="cor-linha">
-                  <input aria-label="Cor" value={c.cor} onChange={(e) => mudarCor(i, j, "cor", e.target.value)} inputMode="numeric" placeholder="Nº" />
+                  <input
+                    aria-label="Cor"
+                    data-foco={`cor-${i}-${j}`}
+                    value={c.cor}
+                    onChange={(e) => mudarCor(i, j, "cor", e.target.value)}
+                    onKeyDown={(e) => {
+                      // Enter na cor vai para a quantidade.
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        setFocar(`qtd-${i}-${j}`);
+                      }
+                    }}
+                    inputMode="numeric"
+                    enterKeyHint="next"
+                    placeholder="Nº"
+                  />
                   <input
                     aria-label="Quantidade"
+                    data-foco={`qtd-${i}-${j}`}
                     value={c.qtd}
                     onChange={(e) => mudarCor(i, j, "qtd", e.target.value)}
                     onKeyDown={(e) => {
@@ -253,6 +279,7 @@ export default function FormPedido({
                       if (e.key === "Enter") {
                         e.preventDefault();
                         if (j === a.cores.length - 1) adicionarCor(i);
+                        else setFocar(`cor-${i}-${j + 1}`);
                       }
                     }}
                     inputMode="decimal"
