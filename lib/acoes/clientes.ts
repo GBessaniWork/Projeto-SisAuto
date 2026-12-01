@@ -45,3 +45,19 @@ export async function salvarCliente(f: FormData) {
   revalidatePath("/clientes");
   redirect(`/clientes/${clienteId}`);
 }
+
+// Exclui o cliente e a lista de desejos dele. Cliente com pedido não é excluído, para não perder o histórico.
+export async function excluirCliente(id: string): Promise<{ erro: string } | void> {
+  const db = await supabaseServidor();
+  if (!db) return { erro: "Sem conexão com o banco." };
+  const { count, error: e1 } = await db.from("pedidos").select("id", { count: "exact", head: true }).eq("cliente_id", id);
+  if (e1) return { erro: "Não consegui verificar os pedidos desse cliente." };
+  if (count) {
+    return { erro: `Esse cliente tem ${count} pedido(s). Cancele ou passe os pedidos para outro cliente antes de excluir.` };
+  }
+  await db.from("lista_desejos").delete().eq("cliente_id", id);
+  const { error } = await db.from("clientes").delete().eq("id", id);
+  if (error) return { erro: "Não consegui excluir o cliente." };
+  revalidatePath("/clientes");
+  redirect("/clientes");
+}

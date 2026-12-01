@@ -46,7 +46,7 @@ h2 { margin: 0; font-size: 16px; }
 .menu {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   background: var(--cartao); border-top: 1px solid var(--borda);
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .menu a {
@@ -155,3 +155,9 @@ a.cartao:active { background: #f1f0ea; }
   width: 44px; height: 44px; border: 1px solid var(--borda); border-radius: 10px; background: #fff;
   font-size: 22px; line-height: 1; color: var(--texto-2); cursor: pointer;
 }
+
+.botao-perigo {
+  min-height: 44px; padding: 0 14px; border: 1px solid #e3b4ae; border-radius: 10px; background: #fff; color: #a3261a;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.botao-perigo:disabled, .botao:disabled { opacity: .6; cursor: default; }

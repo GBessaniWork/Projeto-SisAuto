@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BotaoEnviar from "@/components/BotaoEnviar";
 import AvisoDemo from "@/components/AvisoDemo";
 import { listarClientes, modoDemo } from "@/lib/dados";
 import { importarClientesIniciais } from "./acoes";
@@ -23,9 +24,7 @@ export default async function PaginaClientes() {
           <p className="sub" style={{ margin: 0 }}>
             Importe os clientes e regras que já estão anotados (Gustavo, Afonso, Andreusa, Karine, Nelize, Bruna e Leandro).
           </p>
-          <button type="submit" style={{ minHeight: 48, border: 0, borderRadius: 10, background: "var(--azul)", color: "#fff", font: "inherit", fontWeight: 600, cursor: "pointer" }}>
-            Importar meus clientes
-          </button>
+          <BotaoEnviar texto="Importar meus clientes" enviando="Importando…" />
         </form>
       )}
       <div className="lista">

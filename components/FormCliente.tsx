@@ -1,3 +1,4 @@
+import BotaoEnviar from "./BotaoEnviar";
 import { salvarCliente } from "@/lib/acoes/clientes";
 import type { Cliente } from "@/lib/tipos";
 
@@ -56,7 +57,7 @@ export default function FormCliente({ cliente }: { cliente?: Cliente & { telefon
           <textarea name="desejos" rows={5} defaultValue={cliente?.desejos.join("\n") ?? ""} />
         </label>
       </section>
-      <button type="submit" className="botao">Salvar cliente</button>
+      <BotaoEnviar texto="Salvar cliente" enviando="Salvando…" />
     </form>
   );
 }
