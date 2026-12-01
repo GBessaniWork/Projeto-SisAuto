@@ -162,3 +162,7 @@ a.cartao:active { background: #f1f0ea; }
 }
 .botao-perigo:disabled, .botao:disabled { opacity: .6; cursor: default; }
 .campo input.so-leitura { background: #f1f0ea; font-weight: 600; }
+.chave {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #d6d5ce; border-radius: 10px;
+  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #fff; color: var(--texto);
+}

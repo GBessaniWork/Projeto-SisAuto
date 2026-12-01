@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Status from "@/components/Status";
 import { avancarStatus, cancelarPedido } from "@/lib/acoes/pedidos";
 import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
-import { dataCurta, proximoPasso, reais } from "@/lib/regras";
+import { dataCurta, linkWhatsApp, PORTAL_PEDIDOS, proximoPasso, reais } from "@/lib/regras";
 import { nomeStatus, PROXIMO_STATUS, type ItemPedido } from "@/lib/tipos";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +46,11 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
             {c?.empresa}{p.numeroFabrica ? ` · Pedido ${p.numeroFabrica}` : ""} · {dataCurta(p.criadoEm)}
           </p>
         </div>
-        {editavel && <Link href={`/pedidos/${p.id}/editar`} className="botao-sec">Editar</Link>}
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {linkWhatsApp(c?.telefone) && <a href={linkWhatsApp(c?.telefone)!} target="_blank" rel="noopener" className="botao-sec">WhatsApp</a>}
+          <a href={PORTAL_PEDIDOS} target="_blank" rel="noopener" className="botao-sec">Portal</a>
+          {editavel && <Link href={`/pedidos/${p.id}/editar`} className="botao-sec">Editar</Link>}
+        </div>
       </div>
 
       <section className="cartao">

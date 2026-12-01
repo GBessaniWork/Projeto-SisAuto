@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import BotaoExcluirCliente from "@/components/BotaoExcluirCliente";
 import Status from "@/components/Status";
 import { listarClientes, listarPedidos, modoDemo } from "@/lib/dados";
-import { MINIMO_COM_DESCONTO, MINIMO_TABELA_CHEIA, reais, dataCurta } from "@/lib/regras";
+import { MINIMO_COM_DESCONTO, MINIMO_TABELA_CHEIA, linkWhatsApp, reais, dataCurta } from "@/lib/regras";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,7 @@ export default async function PaginaCliente({ params }: { params: Promise<{ id: 
   if (!c) notFound();
   const dele = pedidos.filter((p) => p.clienteId === c.id);
   const minimo = c.desconto > 0 ? MINIMO_COM_DESCONTO : MINIMO_TABELA_CHEIA;
+  const whats = linkWhatsApp(c.telefone);
 
   return (
     <>
@@ -23,12 +24,15 @@ export default async function PaginaCliente({ params }: { params: Promise<{ id: 
           <h1>{c.contato ?? c.empresa}</h1>
           <p className="sub" style={{ margin: "4px 0 0" }}>{c.empresa}</p>
         </div>
-        {!modoDemo() && (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {whats && <a href={whats} target="_blank" rel="noopener" className="botao-sec">WhatsApp</a>}
+          {!modoDemo() && (
+            <>
             <Link href={`/clientes/${c.id}/editar`} className="botao-sec">Editar</Link>
             <Link href={`/pedidos/novo?cliente=${c.id}`} className="botao">+ Pedido</Link>
-          </div>
-        )}
+            </>
+          )}
+        </div>
       </div>
 
       <div className="regras">

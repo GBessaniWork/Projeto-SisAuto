@@ -62,3 +62,13 @@ export function totalComDesconto(
 export function precoComDesconto(precoTabela: number, desconto: number): number {
   return Math.round(precoTabela * (1 - desconto / 100) * 100 + 1e-9) / 100;
 }
+
+// Link que abre a conversa do cliente no WhatsApp (celular ou WhatsApp Web).
+export function linkWhatsApp(telefone: string | null | undefined): string | null {
+  let n = (telefone ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  if (n.length === 10 || n.length === 11) n = `55${n}`;
+  if (n.length < 12 || n.length > 13) return null;
+  return `https://wa.me/${n}`;
+}
+
+export const PORTAL_PEDIDOS = "https://portal.eurotextil.com.br/#/pedidos";
