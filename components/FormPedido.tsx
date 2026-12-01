@@ -119,10 +119,10 @@ export default function FormPedido({
       setResumoImport([r.erro]);
       return;
     }
-    aplicarPrevia(r);
+    aplicarPrevia(r, arquivo.name);
   }
 
-  function aplicarPrevia(p: Previa) {
+  function aplicarPrevia(p: Previa, nomeArquivo?: string) {
     const avisos: string[] = [];
     // Cliente: compara a razão social do PDF com a empresa cadastrada.
     const limpar = (t: string) => t.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
@@ -191,15 +191,17 @@ export default function FormPedido({
     setArtigos(novos);
 
     // Filial: se todos os artigos ficam numa filial só, já escolhe ela.
-    if (siglas.size === 1) {
-      const nome = nomeFilialTabela([...siglas][0]);
-      const f = filiais.find((x) => x.nome === nome);
-      if (f) setFilialId(f.id);
-    }
+    // Depósito: o que está escrito no PDF; senão o nome do arquivo; senão a filial onde ficam todos os artigos.
+    const nomeArq = (nomeArquivo ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    const doArquivo = /MATRIZ/.test(nomeArq) ? "Matriz" : /\bSC\b/.test(nomeArq) ? "Filial SC" : /FILIAL ES|\bES\b/.test(nomeArq) ? "Filial ES" : null;
+    const deposito = p.deposito ?? doArquivo ?? (siglas.size === 1 ? nomeFilialTabela([...siglas][0]) : null);
+    const filialPdf = deposito ? filiais.find((x) => x.nome === deposito) : undefined;
+    if (filialPdf) setFilialId(filialPdf.id);
+    else avisos.push("Não identifiquei o depósito do pedido. Confira a filial.");
 
     const totalPdf = p.total ?? p.itens.reduce((t, i) => t + i.quantidade * i.valorUnitario, 0);
     avisos.unshift(
-      `Importei ${novos.length} artigo(s) e ${p.itens.length} cor(es) do PDF${achado ? ` de ${achado.contato ?? achado.empresa}` : ""}, com ${d}% de desconto. Total no PDF: ${reais(totalPdf)}.`,
+      `Importei ${novos.length} artigo(s) e ${p.itens.length} cor(es) do PDF${achado ? ` de ${achado.contato ?? achado.empresa}` : ""}${filialPdf ? `, ${filialPdf.nome}` : ""}, com ${d}% de desconto. Total no PDF: ${reais(totalPdf)}.`,
     );
     if (diferentes.length) avisos.push(`Preço diferente da tabela de hoje nos artigos ${diferentes.join(", ")}: usei o preço do PDF.`);
     setResumoImport(avisos);
