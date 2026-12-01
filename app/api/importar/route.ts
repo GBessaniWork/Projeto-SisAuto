@@ -43,9 +43,16 @@ export async function POST(req: Request) {
   const clientes = r.dados;
 
   const prontas = linhas.map((l) => {
-    // Só nome igual (sem acento, ponto e espaço): nomes curtos poderiam juntar clientes diferentes.
+    // Nome igual (sem acento, ponto e espaço) ou um nome que começa com o outro, como "GOTEX" e
+    // "GOTEX INDUSTRIA E COMERCIO TEXTIL LTDA". Nomes com menos de 5 letras só valem iguais.
     const alvo = limpar(String(l.empresa));
-    const achado = clientes.find((c) => limpar(c.empresa) === alvo);
+    const achado =
+      clientes.find((c) => limpar(c.empresa) === alvo) ??
+      clientes.find((c) => {
+        const n = limpar(c.empresa);
+        const [curto, longo] = n.length < alvo.length ? [n, alvo] : [alvo, n];
+        return curto.length >= 5 && longo.startsWith(curto);
+      });
     return {
       numero: String(l.numero),
       status: String(l.status),
