@@ -29,3 +29,15 @@ Para usar dados reais:
 Com o Supabase ligado, o painel pede login e cada representante só vê os próprios dados (Row Level Security).
 
 O painel é pensado primeiro para o celular e pode ser instalado na tela inicial ("Adicionar à tela de início").
+
+## Porta de entrada do Claude
+
+O atendimento automático registra pedidos e notas pelo endereço do sistema, com uma chave gerada na tela **Acesso do Claude** (link no fim da tela de Pedidos).
+
+1. Rode `supabase/porta-de-entrada.sql` uma vez no SQL Editor do Supabase (a tela mostra o botão para copiar).
+2. Gere a chave na tela e passe para o Claude. No banco fica só o sha256 dela; apagar a chave corta o acesso.
+
+- `POST /api/pedidos` (multipart: `pdf`, `status`, `numero`, `pedido_id`, `simular=1`): lê o PDF do portal e cria ou atualiza o pedido. Cliente novo é cadastrado com os dados do PDF.
+- `POST /api/pedidos/faturado` (JSON: `pedido`, `nota`, `emitida`, `valor`, `transportadora`): marca o pedido como faturado e guarda a nota.
+
+As duas rotas usam `Authorization: Bearer <chave>` e só chamam funções do banco que conferem a chave. O status nunca volta para trás, e pedido faturado não é alterado.

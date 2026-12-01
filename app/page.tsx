@@ -73,6 +73,7 @@ export default async function PaginaPedidos({
           })}
         </div>
       )}
+      <Link href="/acesso" className="sub" style={{ textAlign: "center", padding: "8px 0" }}>Acesso do Claude</Link>
     </>
   );
 }

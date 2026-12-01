@@ -5,6 +5,7 @@ import { salvarPedido } from "@/lib/acoes/pedidos";
 import { importarPrevia } from "@/lib/acoes/previa";
 import { cadastrarClienteDaPrevia } from "@/lib/acoes/clientes";
 import type { Previa } from "@/lib/previa";
+import { acharCliente, artigosDaPrevia, depositoDaPrevia, descontoDaPrevia } from "@/lib/importar";
 import { precoComDesconto, reais, totalComDesconto } from "@/lib/regras";
 import { CATALOGO, artigoPorCodigo, artigoPorNome, nomeFilialTabela, ondeFica, textoFaixa, type ArtigoCatalogo } from "@/lib/catalogo";
 import type { Cliente, Filial, ItemPedido, PedidoDetalhe } from "@/lib/tipos";
@@ -124,16 +125,8 @@ export default function FormPedido({
 
   function aplicarPrevia(p: Previa, nomeArquivo?: string) {
     const avisos: string[] = [];
-    // Cliente: compara a razão social do PDF com a empresa cadastrada.
-    const limpar = (t: string) => t.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-    const alvo = p.cliente ? limpar(p.cliente) : "";
-    const cnpj = p.cnpj ? limpar(p.cnpj) : "";
-    const achado =
-      (cnpj ? clientes.find((c) => c.cnpj && limpar(c.cnpj) === cnpj) : undefined) ??
-      (alvo
-        ? clientes.find((c) => limpar(c.empresa) === alvo) ??
-          clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
-        : undefined);
+    // Cliente: compara o CNPJ e a razão social do PDF com os cadastrados.
+    const achado = acharCliente(p, clientes);
     let d = numero(desconto);
     if (achado) {
       setClienteId(achado.id);
@@ -147,54 +140,20 @@ export default function FormPedido({
       if (!achado?.formaPagamento && /^\d+(\/\d+)*$/.test(p.prazo)) setPagamento("Boleto");
     }
 
-    // Desconto: confere se o preço do PDF bate com tabela menos o desconto do cliente.
-    const bate = (dd: number) =>
-      p.itens.every((i) => {
-        const t = artigoPorCodigo(i.codigo)?.preco;
-        return t == null || Math.abs(precoComDesconto(t, dd) - i.valorUnitario) <= 0.005;
-      });
-    if (!bate(d)) {
-      const comTabela = p.itens.find((i) => artigoPorCodigo(i.codigo)?.preco);
-      const t = comTabela ? artigoPorCodigo(comTabela.codigo)!.preco! : 0;
-      const calc = t ? Math.round((1 - comTabela!.valorUnitario / t) * 100) : d;
-      if (calc !== d && bate(calc)) d = calc;
-    }
+    d = descontoDaPrevia(p, d);
     setDesconto(String(d));
 
-    // Artigos: um por código, com as cores embaixo.
-    const novos: Artigo[] = [];
-    const diferentes: string[] = [];
-    const siglas = new Set<string>();
-    for (const i of p.itens) {
-      let a = novos.find((x) => x.codigo === i.codigo);
-      if (!a) {
-        const cat = artigoPorCodigo(i.codigo);
-        const tabelaBate = cat?.preco != null && Math.abs(precoComDesconto(cat.preco, d) - i.valorUnitario) <= 0.005;
-        // Sem tabela (ou preço especial): acha o preço de tabela que, com o desconto, dá o valor do PDF.
-        const base = Math.round((i.valorUnitario / (1 - d / 100)) * 100) / 100;
-        const preco = tabelaBate
-          ? cat!.preco!
-          : [0, -0.01, 0.01, -0.02, 0.02].map((x) => Math.round((base + x) * 100) / 100).find((v) => Math.abs(precoComDesconto(v, d) - i.valorUnitario) <= 0.005) ?? base;
-        if (cat?.preco != null && !tabelaBate) diferentes.push(i.codigo);
-        cat?.filiais.forEach((f) => siglas.add(f));
-        a = {
-          codigo: i.codigo,
-          descricao: cat?.descricao ?? i.descricao,
-          unidade: cat?.unidade ?? ({ MT: "m", KG: "kg", UN: "peça" } as Record<string, string>)[i.unidade] ?? "peça",
-          preco: preco.toFixed(2).replace(".", ","),
-          cores: [],
-        };
-        novos.push(a);
-      }
-      a.cores.push({ cor: i.cor, qtd: String(i.quantidade).replace(".", ",") });
-    }
+    const { artigos: lidos, diferentes, siglas } = artigosDaPrevia(p, d);
+    const novos: Artigo[] = lidos.map((a) => ({
+      codigo: a.codigo,
+      descricao: a.descricao,
+      unidade: a.unidade,
+      preco: a.preco.toFixed(2).replace(".", ","),
+      cores: a.cores.map((c) => ({ cor: c.cor, qtd: String(c.quantidade).replace(".", ",") })),
+    }));
     setArtigos(novos);
 
-    // Filial: se todos os artigos ficam numa filial só, já escolhe ela.
-    // Depósito: o que está escrito no PDF; senão o nome do arquivo; senão a filial onde ficam todos os artigos.
-    const nomeArq = (nomeArquivo ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-    const doArquivo = /MATRIZ/.test(nomeArq) ? "Matriz" : /\bSC\b/.test(nomeArq) ? "Filial SC" : /FILIAL ES|\bES\b/.test(nomeArq) ? "Filial ES" : null;
-    const deposito = p.deposito ?? doArquivo ?? (siglas.size === 1 ? nomeFilialTabela([...siglas][0]) : null);
+    const deposito = depositoDaPrevia(p, nomeArquivo, siglas);
     const filialPdf = deposito ? filiais.find((x) => x.nome === deposito) : undefined;
     if (filialPdf) setFilialId(filialPdf.id);
     else avisos.push("Não identifiquei o depósito do pedido. Confira a filial.");
