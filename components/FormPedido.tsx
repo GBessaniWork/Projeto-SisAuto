@@ -240,10 +240,22 @@ export default function FormPedido({
                 Este artigo fica em {ondeFica(daTabela)}, não na {filial!.nome}. Itens de filiais diferentes vão em pedidos separados.
               </p>
             )}
-            <label className="campo">
-              Preço de tabela (R$ por {a.unidade})
-              <input inputMode="decimal" value={a.preco} onChange={(e) => mudarArtigo(i, "preco", e.target.value)} placeholder="0,00" />
-            </label>
+            <div className="duas">
+              <label className="campo">
+                Preço de tabela (R$/{a.unidade})
+                <input inputMode="decimal" value={a.preco} onChange={(e) => mudarArtigo(i, "preco", e.target.value)} placeholder="0,00" />
+              </label>
+              <label className="campo">
+                {desc > 0 ? `Cliente, com ${desconto}%` : "Cliente (tabela cheia)"}
+                <input
+                  value={a.preco ? reais(numero(a.preco) * (1 - desc / 100)).replace("R$", "").trim() : ""}
+                  readOnly
+                  tabIndex={-1}
+                  className="so-leitura"
+                  aria-label="Preço para o cliente"
+                />
+              </label>
+            </div>
 
             <div className="cores">
               <div className="cores-titulo">

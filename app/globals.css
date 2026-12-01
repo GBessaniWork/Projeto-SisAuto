@@ -161,3 +161,4 @@ a.cartao:active { background: #f1f0ea; }
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .botao-perigo:disabled, .botao:disabled { opacity: .6; cursor: default; }
+.campo input.so-leitura { background: #f1f0ea; font-weight: 600; }
