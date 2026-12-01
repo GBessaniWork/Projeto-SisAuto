@@ -9,9 +9,12 @@ export default async function PaginaClientes() {
   const clientes = await listarClientes();
   return (
     <>
-      <div>
-        <h1>Clientes</h1>
-        <p className="sub" style={{ margin: "4px 0 0" }}>Regras de cada cliente: desconto, prazo e lista de desejos</p>
+      <div className="cabecalho">
+        <div>
+          <h1>Clientes</h1>
+          <p className="sub" style={{ margin: "4px 0 0" }}>Regras de cada cliente: desconto, prazo e lista de desejos</p>
+        </div>
+        {!modoDemo() && <Link href="/clientes/novo" className="botao">+ Novo cliente</Link>}
       </div>
       <AvisoDemo />
       {!modoDemo() && clientes.length === 0 && (

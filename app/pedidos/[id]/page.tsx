@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Status from "@/components/Status";
+import { avancarStatus, cancelarPedido } from "@/lib/acoes/pedidos";
+import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
+import { dataCurta, proximoPasso, reais } from "@/lib/regras";
+import { nomeStatus, PROXIMO_STATUS } from "@/lib/tipos";
+
+export const dynamic = "force-dynamic";
+
+const ACAO: Record<string, string> = {
+  rascunho: "Marcar prévia como enviada",
+  previa_enviada: "Cliente aprovou",
+  aprovado: "Lançado no portal",
+  lancado: "Faturado",
+  faturado: "Entregue",
+};
+
+export default async function PaginaPedido({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const [p, clientes] = await Promise.all([buscarPedido(id), listarClientes()]);
+  if (!p) notFound();
+  const c = clientes.find((x) => x.id === p.clienteId);
+  const proximo = PROXIMO_STATUS[p.status];
+  const editavel = !modoDemo() && ["rascunho", "previa_enviada", "aprovado"].includes(p.status);
+
+  return (
+    <>
+      <Link href="/" className="voltar">← Pedidos</Link>
+      <div className="cabecalho">
+        <div>
+          <h1>{c?.contato ?? c?.empresa ?? "Pedido"}</h1>
+          <p className="sub" style={{ margin: "4px 0 0" }}>
+            {c?.empresa}{p.numeroFabrica ? ` · Pedido ${p.numeroFabrica}` : ""} · {dataCurta(p.criadoEm)}
+          </p>
+        </div>
+        {editavel && <Link href={`/pedidos/${p.id}/editar`} className="botao-sec">Editar</Link>}
+      </div>
+
+      <section className="cartao">
+        <div className="linha">
+          <Status status={p.status} />
+          <span className="valor" style={{ fontSize: 20 }}>{reais(p.valorTotal)}</span>
+        </div>
+        <div className="detalhe">{[p.filial, p.formaPagamento, p.prazo, p.desconto ? `${p.desconto}% desc.` : "Tabela cheia"].filter(Boolean).join(" · ")}</div>
+        <div className="proximo" style={{ textAlign: "left" }}>{proximoPasso(p)}</div>
+        {p.notaFiscal && <div className="detalhe">Nota fiscal {p.notaFiscal}</div>}
+      </section>
+
+      {proximo && !modoDemo() && (
+        <form action={avancarStatus} className="cartao">
+          <input type="hidden" name="id" value={p.id} />
+          <input type="hidden" name="status" value={p.status} />
+          <h2>Próximo passo: {nomeStatus(proximo)}</h2>
+          {p.status === "aprovado" && (
+            <label className="campo">
+              Número do pedido no portal (7 dígitos)
+              <input name="numero_fabrica" inputMode="numeric" defaultValue={p.numeroFabrica ?? ""} />
+            </label>
+          )}
+          {p.status === "lancado" && (
+            <label className="campo">
+              Número da nota fiscal
+              <input name="nota" inputMode="numeric" />
+            </label>
+          )}
+          <button type="submit" className="botao">{ACAO[p.status]}</button>
+        </form>
+      )}
+
+      <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <h2>Itens</h2>
+        {p.itens.length === 0 && <p className="sub" style={{ margin: 0 }}>Sem itens.</p>}
+        {p.itens.map((i, n) => (
+          <div key={i.id ?? n} className="cartao">
+            <div className="linha">
+              <span className="nome">{i.descricao || `Código ${i.codigo}`}</span>
+              <span className="valor">{reais(i.quantidade * i.precoUnitario * (1 - p.desconto / 100))}</span>
+            </div>
+            <div className="detalhe">
+              Cód. {i.codigo}{i.cor ? ` · Cor ${i.cor}` : ""} · {String(i.quantidade).replace(".", ",")} {i.unidade ?? ""} × {reais(i.precoUnitario)}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {p.observacoes && (
+        <section className="cartao">
+          <h2>Observações</h2>
+          <p style={{ margin: 0 }}>{p.observacoes}</p>
+        </section>
+      )}
+
+      {!modoDemo() && p.status !== "cancelado" && p.status !== "entregue" && (
+        <form action={cancelarPedido}>
+          <input type="hidden" name="id" value={p.id} />
+          <button type="submit" className="botao-sec" style={{ color: "#8c1d1d" }}>Cancelar pedido</button>
+        </form>
+      )}
+    </>
+  );
+}

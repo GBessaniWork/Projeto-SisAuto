@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Status from "@/components/Status";
-import { listarClientes, listarPedidos } from "@/lib/dados";
+import { listarClientes, listarPedidos, modoDemo } from "@/lib/dados";
 import { MINIMO_COM_DESCONTO, MINIMO_TABELA_CHEIA, reais, dataCurta } from "@/lib/regras";
 
 export const dynamic = "force-dynamic";
@@ -17,9 +17,17 @@ export default async function PaginaCliente({ params }: { params: Promise<{ id: 
   return (
     <>
       <Link href="/clientes" className="voltar">← Clientes</Link>
-      <div>
-        <h1>{c.contato ?? c.empresa}</h1>
-        <p className="sub" style={{ margin: "4px 0 0" }}>{c.empresa}</p>
+      <div className="cabecalho">
+        <div>
+          <h1>{c.contato ?? c.empresa}</h1>
+          <p className="sub" style={{ margin: "4px 0 0" }}>{c.empresa}</p>
+        </div>
+        {!modoDemo() && (
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Link href={`/clientes/${c.id}/editar`} className="botao-sec">Editar</Link>
+            <Link href={`/pedidos/novo?cliente=${c.id}`} className="botao">+ Pedido</Link>
+          </div>
+        )}
       </div>
 
       <div className="regras">
@@ -48,13 +56,13 @@ export default async function PaginaCliente({ params }: { params: Promise<{ id: 
         <h2>Pedidos</h2>
         {dele.length ? (
           dele.map((p) => (
-            <div key={p.id} className="cartao">
+            <Link key={p.id} href={`/pedidos/${p.id}`} className="cartao">
               <div className="linha">
                 <span>{dataCurta(p.criadoEm)}{p.numeroFabrica ? ` · ${p.numeroFabrica}` : ""}</span>
                 <span className="valor">{reais(p.valorTotal)}</span>
               </div>
               <Status status={p.status} />
-            </div>
+            </Link>
           ))
         ) : (
           <p className="sub" style={{ margin: 0 }}>Nenhum pedido ainda.</p>

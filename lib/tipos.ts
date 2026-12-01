@@ -25,6 +25,8 @@ export type Cliente = {
   id: string;
   empresa: string;
   contato: string | null;
+  telefone?: string | null;
+  cnpj?: string | null;
   desconto: number; // % sobre a tabela
   prazo: string | null;
   formaPagamento: string | null;
@@ -45,4 +47,36 @@ export type Pedido = {
   comissaoPercentual: number | null;
   criadoEm: string; // ISO
   notaFiscal: string | null;
+};
+
+export type Filial = {
+  id: string;
+  nome: string;
+  minimoTabelaCheia: number | null;
+  minimoComDesconto: number | null;
+};
+
+export type ItemPedido = {
+  id?: string;
+  codigo: string;
+  descricao: string | null;
+  cor: string | null;
+  quantidade: number;
+  unidade: string | null;
+  precoUnitario: number; // preço de tabela, sem desconto
+};
+
+export type PedidoDetalhe = Pedido & {
+  filialId: string | null;
+  observacoes: string | null;
+  itens: ItemPedido[];
+};
+
+// Ordem do fluxo: cada status leva ao próximo.
+export const PROXIMO_STATUS: Partial<Record<StatusPedido, StatusPedido>> = {
+  rascunho: "previa_enviada",
+  previa_enviada: "aprovado",
+  aprovado: "lancado",
+  lancado: "faturado",
+  faturado: "entregue",
 };
