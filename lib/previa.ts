@@ -27,7 +27,7 @@ function textoPdf(s: string): string {
     .replace(/\\(.)/g, "$1");
 }
 
-function linhasDoPdf(pdf: Buffer): Celula[][] {
+export function linhasDoPdf(pdf: Buffer): Celula[][] {
   const bin = pdf.toString("latin1");
   const linhas: Celula[][] = [];
   let pos = 0;
@@ -79,8 +79,11 @@ function linhasDoPdf(pdf: Buffer): Celula[][] {
 function qtd(v: string): number {
   return Number(v.replace(/\./g, "").replace(",", ".")) || 0;
 }
+// Valores vêm como "BRL 2.91" / "BRL 2,808.00" (prévia) ou "BRL 10,55" / "BRL 1.249,12" (pedido).
 function brl(v: string): number {
-  return Number(v.replace("BRL", "").trim().replace(/,/g, "")) || 0;
+  const t = v.replace("BRL", "").trim();
+  if (/,\d{1,2}$/.test(t)) return Number(t.replace(/\./g, "").replace(",", ".")) || 0;
+  return Number(t.replace(/,/g, "")) || 0;
 }
 
 function depoisDe(linha: Celula[], rotulo: string): string | null {
@@ -100,6 +103,9 @@ export function lerPrevia(pdf: Buffer): Previa {
   };
   let cabecalho = true; // dados do cliente vêm antes da tabela de itens
   let atual: { codigo: string; descricao: string; unidade: string } | null = null;
+  let colunas: Record<string, number> | null = null;
+  let descricaoPendente = "";
+  const artigos = new Map<string, { codigo: string; descricao: string; unidade: string }>();
 
   for (const l of linhas) {
     const textos = l.map((c) => c.texto);
@@ -126,34 +132,75 @@ export function lerPrevia(pdf: Buffer): Previa {
       previa.prazo = prazo;
       continue;
     }
-    const iTotal = textos.findIndex((t) => t.startsWith("Total Pedido"));
+    const iTotal = textos.findIndex((t) => /^total pedido/i.test(t));
     if (iTotal >= 0) {
       const v = textos.slice(iTotal).find((t) => t.startsWith("BRL"));
       if (v) previa.total = brl(v);
       continue;
     }
-    if (textos.some((t) => t === "Total Item")) continue;
 
-    // Linha de cor: "0/302" "50,00" "BRL 2.91" "BRL 145.50"
-    const iCor = textos.findIndex((t) => /^\d+\/\d+$/.test(t));
-    if (iCor < 0) continue;
-    if (/^\d+$/.test(textos[0]) && iCor >= 2) {
-      // Primeira cor do artigo: vem com código, descrição e unidade na frente.
-      atual = { codigo: textos[0], descricao: textos.slice(1, iCor - 1).join(" "), unidade: textos[iCor - 1] };
+    // Cabeçalho da tabela: guarda onde fica cada coluna.
+    if (textos[0] === "Item" && textos.some((t) => t.startsWith("Descri"))) {
+      colunas = {};
+      for (const c of l) colunas[c.texto] = c.x;
+      continue;
+    }
+    if (!colunas) continue;
+
+    if (textos.some((t) => /^total item$/i.test(t))) {
+      atual = null; // próximas linhas de descrição são do próximo artigo
+      continue;
+    }
+
+    const xUn = colunas["UN"] ?? 280;
+    const esquerda = l.filter((c) => c.x < xUn - 15);
+    const direita = l.filter((c) => c.x >= xUn - 15);
+    const codigo = esquerda.find((c) => c.x < 60 && /^\d+$/.test(c.texto));
+    const descricao = esquerda.filter((c) => c !== codigo).map((c) => c.texto).join(" ");
+
+    if (!direita.length) {
+      // Linha só com texto: pedaço da descrição que quebrou de linha.
+      if (atual) atual.descricao = `${atual.descricao} ${descricao}`.trim();
+      else descricaoPendente = `${descricaoPendente} ${descricao}`.trim();
+      continue;
+    }
+    if (codigo) {
+      atual = { codigo: codigo.texto, descricao: `${descricaoPendente} ${descricao}`.trim(), unidade: "" };
+      descricaoPendente = "";
+      artigos.set(atual.codigo, atual);
     }
     if (!atual) continue;
-    const [des, cor] = textos[iCor].split("/");
-    const valores = textos.slice(iCor + 1);
-    const quantidade = valores[0] ? qtd(valores[0]) : 0;
-    const unit = valores.find((t) => t.startsWith("BRL"));
+
+    // Cada valor da direita vai para a coluna de cabeçalho mais próxima.
+    const valor: Record<string, string> = {};
+    const nomes = Object.keys(colunas).filter((n) => colunas![n] >= xUn - 15);
+    for (const c of direita) {
+      const nome = nomes.reduce((a, b) => (Math.abs(colunas![b] - c.x) < Math.abs(colunas![a] - c.x) ? b : a));
+      valor[nome] = c.texto;
+    }
+    let cor = valor["Des/Cor"] ?? "";
+    if (!cor && valor["Cor"] != null) cor = `${valor["Des"] ?? "0"}/${valor["Cor"]}`;
+    const [des, numCor] = cor.includes("/") ? cor.split("/") : ["0", cor];
+    const quantidade = valor["Qtd"] ? qtd(valor["Qtd"]) : 0;
+    if (!quantidade) continue;
+    if (valor["UN"]) atual.unidade = valor["UN"];
+    const itemAtual = atual;
     previa.itens.push({
-      codigo: atual.codigo,
-      descricao: atual.descricao,
-      unidade: atual.unidade,
-      cor: des === "0" ? cor : `${des}/${cor}`,
+      codigo: itemAtual.codigo,
+      descricao: itemAtual.descricao,
+      unidade: itemAtual.unidade,
+      cor: des === "0" ? numCor : `${des}/${numCor}`,
       quantidade,
-      valorUnitario: unit ? brl(unit) : 0,
+      valorUnitario: valor["Vl Unit"] ? brl(valor["Vl Unit"]) : 0,
     });
+  }
+  // A descrição pode ter terminado numa linha depois das cores: atualiza todas as cores do artigo.
+  for (const it of previa.itens) {
+    const a = artigos.get(it.codigo);
+    if (a) {
+      it.descricao = a.descricao;
+      it.unidade = a.unidade || it.unidade;
+    }
   }
   return previa;
 }
