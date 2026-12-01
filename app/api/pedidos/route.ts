@@ -21,6 +21,34 @@ export function OPTIONS() {
   return preflight();
 }
 
+// GET /api/pedidos: lista os pedidos (id, número, status, valor, cliente, data, nº de itens).
+export async function GET(req: Request) {
+  const chave = chaveDoPedido(req);
+  if (!chave) return resposta({ erro: "Falta a chave de acesso (Authorization: Bearer ...)." }, 401);
+  const r = await chamar<unknown[]>("api_listar_pedidos", { chave });
+  if ("erro" in r) return resposta({ erro: r.erro }, r.status);
+  return resposta({ pedidos: r.dados });
+}
+
+// DELETE /api/pedidos  corpo JSON { "ids": ["..."] }: apaga esses pedidos (itens, notas e histórico juntos).
+export async function DELETE(req: Request) {
+  const chave = chaveDoPedido(req);
+  if (!chave) return resposta({ erro: "Falta a chave de acesso (Authorization: Bearer ...)." }, 401);
+  let ids: unknown;
+  try {
+    ids = (await req.json()).ids;
+  } catch {
+    return resposta({ erro: "Envie JSON com a lista ids." }, 400);
+  }
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!Array.isArray(ids) || !ids.length || !ids.every((i) => typeof i === "string" && uuid.test(i))) {
+    return resposta({ erro: "ids deve ser uma lista de ids de pedido." }, 400);
+  }
+  const r = await chamar<{ apagados: number }>("api_excluir_pedidos", { chave, ids });
+  if ("erro" in r) return resposta({ erro: r.erro }, r.status);
+  return resposta(r.dados);
+}
+
 export async function POST(req: Request) {
   const chave = chaveDoPedido(req);
   if (!chave) return resposta({ erro: "Falta a chave de acesso (Authorization: Bearer ...)." }, 401);

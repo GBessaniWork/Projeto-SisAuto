@@ -8,17 +8,20 @@ type ClienteParaAchar = { id: string; empresa: string; cnpj?: string | null };
 
 const limpar = (t: string) => t.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 
+// Acha o cliente pela razão social: igual, ou um nome contido no outro.
+export function acharPorNome<C extends ClienteParaAchar>(nome: string | null | undefined, clientes: C[]): C | undefined {
+  const alvo = nome ? limpar(nome) : "";
+  if (!alvo) return undefined;
+  return (
+    clientes.find((c) => limpar(c.empresa) === alvo) ??
+    clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
+  );
+}
+
 // Acha o cliente do PDF: primeiro pelo CNPJ, depois pela razão social.
 export function acharCliente<C extends ClienteParaAchar>(p: Previa, clientes: C[]): C | undefined {
-  const alvo = p.cliente ? limpar(p.cliente) : "";
   const cnpj = p.cnpj ? limpar(p.cnpj) : "";
-  return (
-    (cnpj ? clientes.find((c) => c.cnpj && limpar(c.cnpj) === cnpj) : undefined) ??
-    (alvo
-      ? clientes.find((c) => limpar(c.empresa) === alvo) ??
-        clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
-      : undefined)
-  );
+  return (cnpj ? clientes.find((c) => c.cnpj && limpar(c.cnpj) === cnpj) : undefined) ?? acharPorNome(p.cliente, clientes);
 }
 
 // Confere se o preço do PDF bate com tabela menos o desconto; se não bater, calcula o desconto pelos preços.

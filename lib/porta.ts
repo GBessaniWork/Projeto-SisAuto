@@ -5,7 +5,7 @@ import { supabaseAnonimo } from "./supabase/anonimo";
 // porque quem decide o acesso é a chave, não o login do navegador.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Authorization, Content-Type",
 };
 
