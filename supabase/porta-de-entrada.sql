@@ -162,6 +162,111 @@ begin
   return jsonb_build_object('achou', true, 'pedido_id', ped, 'status_anterior', st_antigo);
 end $$;
 
+-- Nome da empresa sem acentos, pontos e espaços, para comparar cadastros.
+create or replace function public.norm_empresa(t text) returns text
+language sql immutable as $$
+  select upper(regexp_replace(translate(coalesce(t, ''),
+    'ÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇáàâãäéèêëíìîïóòôõöúùûüç',
+    'AAAAAEEEEIIIIOOOOOUUUUCaaaaaeeeeiiiiooooouuuuc'), '[^A-Za-z0-9]', '', 'g'))
+$$;
+
+-- Importa pedidos da planilha de comissão (sem itens). Atualiza o pedido que já tem o mesmo número.
+-- Cada linha: numero, status, valor, comissao (%), data (aaaa-mm-dd), empresa, contato, cliente_id, observacoes.
+create or replace function public.api_importar_planilha(chave text, linhas jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  rep uuid := api_representante(chave);
+  l jsonb;
+  cli uuid;
+  ped uuid;
+  st status_pedido;
+  st_antigo status_pedido;
+  pct numeric;
+  criados int := 0;
+  atualizados int := 0;
+  clientes_novos int := 0;
+begin
+  for l in select * from jsonb_array_elements(coalesce(linhas, '[]'::jsonb)) loop
+    st := coalesce(nullif(l->>'status', ''), 'faturado')::status_pedido;
+    pct := nullif(l->>'comissao', '')::numeric;
+    cli := nullif(l->>'cliente_id', '')::uuid;
+    if cli is not null and not exists (select 1 from clientes where id = cli and representante_id = rep) then
+      raise exception 'cliente nao encontrado';
+    end if;
+    if cli is null then
+      select id into cli from clientes
+       where representante_id = rep and norm_empresa(empresa) = norm_empresa(l->>'empresa')
+       order by criado_em limit 1;
+    end if;
+    if cli is null then
+      insert into clientes (representante_id, empresa, contato, observacoes)
+      values (rep, l->>'empresa', nullif(l->>'contato', ''), 'Cadastrado pelo Claude a partir da planilha de comissão.')
+      returning id into cli;
+      clientes_novos := clientes_novos + 1;
+    end if;
+
+    ped := null;
+    st_antigo := null;
+    select id, status into ped, st_antigo from pedidos
+     where representante_id = rep and numero_fabrica = l->>'numero'
+       and (comissao_percentual is null or comissao_percentual = pct)
+     order by (comissao_percentual = pct) desc nulls last, criado_em
+     limit 1;
+
+    if ped is null then
+      insert into pedidos (representante_id, cliente_id, numero_fabrica, status, valor_total, comissao_percentual,
+                           observacoes, criado_em, atualizado_em)
+      values (rep, cli, l->>'numero', st, coalesce((l->>'valor')::numeric, 0), pct, nullif(l->>'observacoes', ''),
+              coalesce((l->>'data')::date::timestamptz + interval '12 hours', now()), now())
+      returning id into ped;
+      insert into historico_status (pedido_id, status, em, nota)
+      values (ped, st, coalesce((l->>'data')::date::timestamptz + interval '12 hours', now()), 'Importado da planilha de comissão');
+      criados := criados + 1;
+    else
+      if st_antigo <> 'cancelado' and st_antigo < st then
+        update pedidos set status = st where id = ped;
+        insert into historico_status (pedido_id, status, nota) values (ped, st, 'Atualizado pela planilha de comissão');
+      end if;
+      update pedidos set
+        valor_total = coalesce((l->>'valor')::numeric, valor_total),
+        comissao_percentual = coalesce(pct, comissao_percentual),
+        observacoes = coalesce(observacoes, nullif(l->>'observacoes', '')),
+        atualizado_em = now()
+      where id = ped;
+      atualizados := atualizados + 1;
+    end if;
+  end loop;
+  return jsonb_build_object('criados', criados, 'atualizados', atualizados, 'clientes_novos', clientes_novos);
+end $$;
+
+-- Lista os pedidos (para conferir antes de apagar testes).
+create or replace function public.api_listar_pedidos(chave text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare rep uuid := api_representante(chave);
+begin
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'id', p.id, 'numero', p.numero_fabrica, 'status', p.status, 'valor', p.valor_total,
+      'comissao', p.comissao_percentual, 'cliente', coalesce(c.contato, c.empresa), 'empresa', c.empresa,
+      'criado_em', p.criado_em, 'itens', (select count(*) from itens_pedido i where i.pedido_id = p.id),
+      'observacoes', p.observacoes) order by p.criado_em)
+    from pedidos p join clientes c on c.id = p.cliente_id
+    where p.representante_id = rep), '[]'::jsonb);
+end $$;
+
+-- Apaga pedidos pelo id (itens, notas e histórico vão junto).
+create or replace function public.api_excluir_pedidos(chave text, ids uuid[]) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare rep uuid := api_representante(chave); n int;
+begin
+  delete from pedidos where representante_id = rep and id = any(ids);
+  get diagnostics n = row_count;
+  return jsonb_build_object('apagados', n);
+end $$;
+
 grant execute on function public.api_clientes(text) to anon, authenticated;
 grant execute on function public.api_registrar_pedido(text, jsonb) to anon, authenticated;
 grant execute on function public.api_marcar_faturado(text, text, text, date, numeric, text) to anon, authenticated;
+grant execute on function public.api_importar_planilha(text, jsonb) to anon, authenticated;
+grant execute on function public.api_listar_pedidos(text) to anon, authenticated;
+grant execute on function public.api_excluir_pedidos(text, uuid[]) to anon, authenticated;

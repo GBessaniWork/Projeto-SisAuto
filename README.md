@@ -40,4 +40,7 @@ O atendimento automático registra pedidos e notas pelo endereço do sistema, co
 - `POST /api/pedidos` (multipart: `pdf`, `status`, `numero`, `pedido_id`, `simular=1`): lê o PDF do portal e cria ou atualiza o pedido. Cliente novo é cadastrado com os dados do PDF.
 - `POST /api/pedidos/faturado` (JSON: `pedido`, `nota`, `emitida`, `valor`, `transportadora`): marca o pedido como faturado e guarda a nota.
 
-As duas rotas usam `Authorization: Bearer <chave>` e só chamam funções do banco que conferem a chave. O status nunca volta para trás, e pedido faturado não é alterado.
+- `POST /api/importar` (JSON `linhas`): importa pedidos da planilha de comissão (número, status, valor, %, mês, empresa). Pedido com o mesmo número é atualizado.
+- `GET /api/pedidos` lista os pedidos; `DELETE /api/pedidos` (JSON `ids`) apaga pedidos.
+
+As rotas usam `Authorization: Bearer <chave>` e só chamam funções do banco que conferem a chave. O status nunca volta para trás, e pedido faturado não é alterado.
