@@ -48,3 +48,12 @@ export function dataCurta(iso: string): string {
   const [a, m, d] = iso.slice(0, 10).split("-");
   return `${d}/${m}/${a}`;
 }
+
+// Total do pedido: soma de quantidade × preço de tabela, menos o desconto do pedido.
+export function totalComDesconto(
+  itens: { quantidade: number; precoUnitario: number }[],
+  desconto: number,
+): number {
+  const bruto = itens.reduce((s, i) => s + i.quantidade * i.precoUnitario, 0);
+  return Math.round(bruto * (1 - desconto / 100) * 100) / 100;
+}

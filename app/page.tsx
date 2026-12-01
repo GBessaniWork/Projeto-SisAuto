@@ -20,9 +20,12 @@ export default async function PaginaPedidos({
 
   return (
     <>
-      <div>
-        <h1>Pedidos</h1>
-        <p className="sub" style={{ margin: "4px 0 0" }}>Do rascunho até a entrega</p>
+      <div className="cabecalho">
+        <div>
+          <h1>Pedidos</h1>
+          <p className="sub" style={{ margin: "4px 0 0" }}>Do rascunho até a entrega</p>
+        </div>
+        <Link href="/pedidos/novo" className="botao">+ Novo pedido</Link>
       </div>
       <AvisoDemo />
 
@@ -49,7 +52,7 @@ export default async function PaginaPedidos({
           {visiveis.map((p) => {
             const c = cliente.get(p.clienteId);
             return (
-              <article key={p.id} className="cartao">
+              <Link key={p.id} href={`/pedidos/${p.id}`} className="cartao">
                 <div className="linha">
                   <span className="nome">{c?.contato ?? c?.empresa ?? "Cliente"}</span>
                   <span className="valor">{reais(p.valorTotal)}</span>
@@ -65,7 +68,7 @@ export default async function PaginaPedidos({
                   <Status status={p.status} />
                   <span className="proximo">{proximoPasso(p)}</span>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>
