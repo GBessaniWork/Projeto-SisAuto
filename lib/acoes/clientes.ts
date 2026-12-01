@@ -61,3 +61,41 @@ export async function excluirCliente(id: string): Promise<{ erro: string } | voi
   revalidatePath("/clientes");
   redirect("/clientes");
 }
+
+export type NovoClientePrevia = {
+  empresa: string;
+  cnpj: string | null;
+  telefone: string | null;
+  prazo: string | null;
+  formaPagamento: string | null;
+  desconto: number;
+  observacoes: string | null;
+};
+
+// Cadastra o cliente com os dados do PDF da prévia. Se o CNPJ já existe, devolve o cliente que já está lá.
+export async function cadastrarClienteDaPrevia(
+  d: NovoClientePrevia,
+): Promise<{ id: string; empresa: string; contato: string | null; desconto: number; prazo: string | null; formaPagamento: string | null; observacoes: string | null } | { erro: string }> {
+  const db = await supabaseServidor();
+  if (!db) return { erro: "Para cadastrar, entre com sua conta." };
+  if (d.cnpj) {
+    const { data: ja } = await db.from("clientes").select("id, empresa, contato, desconto, prazo, forma_pagamento, observacoes").eq("cnpj", d.cnpj).maybeSingle();
+    if (ja) return { id: ja.id, empresa: ja.empresa, contato: ja.contato, desconto: Number(ja.desconto), prazo: ja.prazo, formaPagamento: ja.forma_pagamento, observacoes: ja.observacoes };
+  }
+  const { data, error } = await db
+    .from("clientes")
+    .insert({
+      empresa: d.empresa,
+      cnpj: d.cnpj,
+      telefone: d.telefone,
+      prazo: d.prazo,
+      forma_pagamento: d.formaPagamento,
+      desconto: d.desconto,
+      observacoes: d.observacoes,
+    })
+    .select("id")
+    .single();
+  if (error) return { erro: "Não consegui cadastrar o cliente." };
+  revalidatePath("/clientes");
+  return { id: data.id, empresa: d.empresa, contato: null, desconto: d.desconto, prazo: d.prazo, formaPagamento: d.formaPagamento, observacoes: d.observacoes };
+}

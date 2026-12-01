@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { salvarPedido } from "@/lib/acoes/pedidos";
 import { importarPrevia } from "@/lib/acoes/previa";
+import { cadastrarClienteDaPrevia } from "@/lib/acoes/clientes";
 import type { Previa } from "@/lib/previa";
 import { precoComDesconto, reais, totalComDesconto } from "@/lib/regras";
 import { CATALOGO, artigoPorCodigo, artigoPorNome, nomeFilialTabela, ondeFica, textoFaixa, type ArtigoCatalogo } from "@/lib/catalogo";
@@ -39,7 +40,7 @@ function numero(v: string): number {
 }
 
 export default function FormPedido({
-  clientes,
+  clientes: clientesIniciais,
   filiais,
   pedido,
   clienteInicial,
@@ -49,6 +50,7 @@ export default function FormPedido({
   pedido?: PedidoDetalhe;
   clienteInicial?: string;
 }) {
+  const [clientes, setClientes] = useState<Cliente[]>(clientesIniciais);
   const [clienteId, setClienteId] = useState(pedido?.clienteId ?? clienteInicial ?? "");
   const cliente = clientes.find((c) => c.id === clienteId);
   const [filialId, setFilialId] = useState(pedido?.filialId ?? filiais[0]?.id ?? "");
@@ -70,6 +72,40 @@ export default function FormPedido({
 
   const [importando, setImportando] = useState(false);
   const [resumoImport, setResumoImport] = useState<string[] | null>(null);
+  // Cliente do PDF que ainda não está cadastrado (com o desconto calculado pelos preços).
+  const [novoCliente, setNovoCliente] = useState<{ p: Previa; desconto: number } | null>(null);
+  const [cadastrando, setCadastrando] = useState(false);
+
+  async function cadastrarDoPdf() {
+    if (!novoCliente) return;
+    const { p, desconto: d } = novoCliente;
+    setCadastrando(true);
+    const obs = [
+      p.codigoCliente ? `Cód. no portal: ${p.codigoCliente}` : null,
+      [p.endereco, p.bairro].filter(Boolean).join(" - ") || null,
+      [p.cidade, p.uf].filter(Boolean).join("/") || null,
+      p.email,
+    ].filter(Boolean).join("\n");
+    const r = await cadastrarClienteDaPrevia({
+      empresa: p.cliente ?? "",
+      cnpj: p.cnpj,
+      telefone: p.telefone,
+      prazo: p.prazo,
+      formaPagamento: pagamento || null,
+      desconto: d,
+      observacoes: obs || null,
+    });
+    setCadastrando(false);
+    if ("erro" in r) {
+      setResumoImport((a) => [...(a ?? []), r.erro]);
+      return;
+    }
+    const c: Cliente = { ...r, cnpj: p.cnpj, telefone: p.telefone, desejos: [] };
+    setClientes((l) => (l.some((x) => x.id === c.id) ? l : [...l, c].sort((a, b) => a.empresa.localeCompare(b.empresa))));
+    setClienteId(c.id);
+    setNovoCliente(null);
+    setResumoImport((a) => [(a ?? [""])[0], `Cliente ${c.empresa} cadastrado com ${d}% de desconto e prazo ${p.prazo ?? "—"}.`]);
+  }
 
   async function lerPdf(arquivo: File | undefined) {
     if (!arquivo) return;
@@ -91,17 +127,20 @@ export default function FormPedido({
     // Cliente: compara a razão social do PDF com a empresa cadastrada.
     const limpar = (t: string) => t.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
     const alvo = p.cliente ? limpar(p.cliente) : "";
-    const achado = alvo
-      ? clientes.find((c) => limpar(c.empresa) === alvo) ??
-        clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
-      : undefined;
+    const cnpj = p.cnpj ? limpar(p.cnpj) : "";
+    const achado =
+      (cnpj ? clientes.find((c) => c.cnpj && limpar(c.cnpj) === cnpj) : undefined) ??
+      (alvo
+        ? clientes.find((c) => limpar(c.empresa) === alvo) ??
+          clientes.find((c) => limpar(c.empresa).includes(alvo) || alvo.includes(limpar(c.empresa)))
+        : undefined);
     let d = numero(desconto);
     if (achado) {
       setClienteId(achado.id);
       d = achado.desconto;
       setPagamento(achado.formaPagamento ?? "");
     } else if (p.cliente) {
-      avisos.push(`Cliente "${p.cliente}" não está cadastrado. Escolha o cliente na lista.`);
+      avisos.push(`Cliente "${p.cliente}" não está cadastrado. Cadastre pelo botão abaixo ou escolha na lista.`);
     }
     if (p.prazo) {
       setPrazo(p.prazo);
@@ -164,6 +203,7 @@ export default function FormPedido({
     );
     if (diferentes.length) avisos.push(`Preço diferente da tabela de hoje nos artigos ${diferentes.join(", ")}: usei o preço do PDF.`);
     setResumoImport(avisos);
+    setNovoCliente(!achado && p.cliente ? { p, desconto: d } : null);
   }
 
   function escolherCliente(id: string) {
@@ -287,6 +327,16 @@ export default function FormPedido({
             ))
           ) : (
             <span className="detalhe">Preenche cliente, prazo, artigos, cores, quantidades e preços sozinho.</span>
+          )}
+          {novoCliente && (
+            <button type="button" className="botao" onClick={cadastrarDoPdf} disabled={cadastrando}>
+              {cadastrando ? "Cadastrando…" : `Cadastrar ${novoCliente.p.cliente}`}
+            </button>
+          )}
+          {novoCliente && (
+            <span className="detalhe">
+              {[novoCliente.p.cnpj && `CNPJ ${novoCliente.p.cnpj}`, [novoCliente.p.cidade, novoCliente.p.uf].filter(Boolean).join("/"), novoCliente.p.telefone, `${novoCliente.desconto}% de desconto`].filter(Boolean).join(" · ")}
+            </span>
           )}
         </section>
       )}

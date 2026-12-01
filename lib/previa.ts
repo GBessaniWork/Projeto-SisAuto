@@ -8,6 +8,13 @@ export type Previa = {
   cliente: string | null; // razão social, sem o código do portal
   codigoCliente: string | null;
   prazo: string | null;
+  cnpj: string | null;
+  endereco: string | null;
+  bairro: string | null;
+  cidade: string | null;
+  uf: string | null;
+  telefone: string | null;
+  email: string | null;
   itens: LinhaPrevia[];
   total: number | null;
 };
@@ -87,11 +94,26 @@ function depoisDe(linha: Celula[], rotulo: string): string | null {
 
 export function lerPrevia(pdf: Buffer): Previa {
   const linhas = linhasDoPdf(pdf);
-  const previa: Previa = { cliente: null, codigoCliente: null, prazo: null, itens: [], total: null };
+  const previa: Previa = {
+    cliente: null, codigoCliente: null, prazo: null, cnpj: null, endereco: null, bairro: null,
+    cidade: null, uf: null, telefone: null, email: null, itens: [], total: null,
+  };
+  let cabecalho = true; // dados do cliente vêm antes da tabela de itens
   let atual: { codigo: string; descricao: string; unidade: string } | null = null;
 
   for (const l of linhas) {
     const textos = l.map((c) => c.texto);
+    if (textos[0] === "Item") cabecalho = false;
+    if (cabecalho && previa.cliente) {
+      const campos: [keyof Previa, string][] = [
+        ["endereco", "Endereco:"], ["bairro", "Bairro:"], ["cidade", "Cidade:"], ["uf", "UF:"],
+        ["telefone", "Tel:"], ["cnpj", "CNPJ:"], ["email", "Email:"],
+      ];
+      for (const [campo, rotulo] of campos) {
+        const v = depoisDe(l, rotulo);
+        if (v && previa[campo] == null) (previa as Record<string, unknown>)[campo] = v.replace(/\s+/g, " ").trim();
+      }
+    }
     const razao = depoisDe(l, "Razao Social:");
     if (razao && !previa.cliente) {
       const m = razao.match(/^(\d+)\s*-\s*(.+)$/);
