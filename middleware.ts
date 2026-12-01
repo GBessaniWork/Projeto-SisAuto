@@ -1,10 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabaseChave, supabaseUrl } from "./lib/supabase/config";
 
 // Renova a sessão do Supabase e manda para /login quem não entrou.
 export async function middleware(req: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = supabaseUrl();
+  const key = supabaseChave();
   if (!url || !key) return NextResponse.next(); // modo demonstração
 
   let res = NextResponse.next({ request: req });
