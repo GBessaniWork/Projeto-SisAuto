@@ -1,33 +1,14 @@
 import Link from "next/link";
 import AvisoDemo from "@/components/AvisoDemo";
 import Status from "@/components/Status";
-import { listarClientes, listarPedidos } from "@/lib/dados";
-import { comissaoDoPedido, dataCurta, reais } from "@/lib/regras";
+import { comissaoDoMes, nomeMes } from "@/lib/comissao";
+import { dataCurta, reais } from "@/lib/regras";
 
 export const dynamic = "force-dynamic";
 
-// Só entram na comissão pedidos já lançados no portal.
-const CONTA = new Set(["lancado", "faturado", "entregue"]);
-
-const NOMES_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-function nomeMes(m: string) {
-  const [a, n] = m.split("-");
-  return `${NOMES_MES[Number(n) - 1]} ${a}`;
-}
-
-// Um mês por vez, como as abas da planilha. Padrão: o mês mais recente com pedidos.
 export default async function PaginaComissao({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   const { mes: pedido } = await searchParams;
-  const [pedidos, clientes] = await Promise.all([listarPedidos(), listarClientes()]);
-  const cliente = new Map(clientes.map((c) => [c.id, c]));
-  const todos = pedidos.filter((p) => CONTA.has(p.status));
-  const meses = [...new Set(todos.map((p) => p.criadoEm.slice(0, 7)))].sort().reverse();
-  const mes = pedido && meses.includes(pedido) ? pedido : meses[0];
-  const lancados = todos.filter((p) => p.criadoEm.slice(0, 7) === mes);
-  const vendido = lancados.reduce((s, p) => s + p.valorTotal, 0);
-  const comissoes = lancados.map(comissaoDoPedido);
-  const semPercentual = comissoes.some((c) => c === null);
-  const total = comissoes.reduce<number>((s, c) => s + (c ?? 0), 0);
+  const { meses, mes, linhas, vendido, total, semPercentual } = await comissaoDoMes(pedido);
 
   return (
     <>
@@ -47,10 +28,17 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
         </nav>
       )}
 
+      {mes && (
+        <div className="exportar">
+          <a className="botao-sec" href={`/comissao/exportar?mes=${mes}&formato=pdf`} download>Baixar PDF</a>
+          <a className="botao-sec" href={`/comissao/exportar?mes=${mes}&formato=xlsx`} download>Baixar Excel</a>
+        </div>
+      )}
+
       <div className="numeros">
         <div className="numero"><span>Vendido</span><strong>{reais(vendido)}</strong></div>
         <div className="numero"><span>Comissão</span><strong>{reais(total)}</strong></div>
-        <div className="numero"><span>Pedidos</span><strong>{lancados.length}</strong></div>
+        <div className="numero"><span>Pedidos</span><strong>{linhas.length}</strong></div>
       </div>
       {semPercentual && (
         <p className="sub" style={{ margin: 0 }}>
@@ -59,9 +47,7 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
       )}
 
       <div className="lista">
-        {lancados.map((p) => {
-          const c = cliente.get(p.clienteId);
-          const com = comissaoDoPedido(p);
+        {linhas.map(({ pedido: p, cliente: c, comissao: com }) => {
           return (
             <article key={p.id} className="cartao">
               <div className="linha">
