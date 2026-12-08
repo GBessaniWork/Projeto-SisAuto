@@ -87,7 +87,7 @@ export async function avancarStatus(f: FormData) {
   if (error) throw error;
 
   if (numeroNota) {
-    await db.from("notas_fiscais").insert({ pedido_id: id, numero: numeroNota });
+    await db.from("notas_fiscais").insert({ pedido_id: id, numero: numeroNota, valor: lerValor(f.get("valor")) });
   }
   await db.from("historico_status").insert({ pedido_id: id, status: novo });
   revalidatePath("/");
@@ -102,4 +102,35 @@ export async function cancelarPedido(f: FormData) {
   await db.from("historico_status").insert({ pedido_id: id, status: "cancelado" });
   revalidatePath("/");
   revalidatePath(`/pedidos/${id}`);
+}
+
+// "1.234,56", "1234,56" ou "1234.56" -> 1234.56. Vazio ou inválido -> null.
+function lerValor(v: FormDataEntryValue | null): number | null {
+  let t = String(v ?? "").replace(/[R$\s]/g, "");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+}
+
+// Guarda o valor final de uma nota do pedido (o que a Euro faturou de verdade).
+// Com nota_id atualiza a nota; sem, cria uma nota nova com o número informado.
+export async function salvarNota(f: FormData) {
+  const db = await banco();
+  const pedidoId = String(f.get("pedido_id"));
+  const notaId = String(f.get("nota_id") ?? "").trim();
+  const numero = String(f.get("numero") ?? "").replace(/\D/g, "");
+  const valor = lerValor(f.get("valor"));
+  if (notaId) {
+    const mudancas: Record<string, unknown> = { valor };
+    if (numero) mudancas.numero = numero;
+    const { error } = await db.from("notas_fiscais").update(mudancas).eq("id", notaId).eq("pedido_id", pedidoId);
+    if (error) throw error;
+  } else if (numero) {
+    const { error } = await db.from("notas_fiscais").insert({ pedido_id: pedidoId, numero, valor });
+    if (error) throw error;
+  }
+  revalidatePath("/");
+  revalidatePath("/comissao");
+  revalidatePath(`/pedidos/${pedidoId}`);
 }

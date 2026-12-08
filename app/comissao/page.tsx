@@ -2,7 +2,7 @@ import Link from "next/link";
 import AvisoDemo from "@/components/AvisoDemo";
 import Status from "@/components/Status";
 import { comissaoDoMes, nomeMes } from "@/lib/comissao";
-import { dataCurta, reais } from "@/lib/regras";
+import { dataCurta, reais, valorFinal } from "@/lib/regras";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +14,7 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
     <>
       <div>
         <h1>Comissão</h1>
-        <p className="sub" style={{ margin: "4px 0 0" }}>Pedidos lançados no portal, no lugar da planilha</p>
+        <p className="sub" style={{ margin: "4px 0 0" }}>Pedidos lançados no portal. Depois do faturamento, vale o valor final da nota.</p>
       </div>
       <AvisoDemo />
 
@@ -55,9 +55,15 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
                 <span className="valor">{com === null ? "—" : reais(com)}</span>
               </div>
               <div className="detalhe">
-                {p.numeroFabrica ? `Pedido ${p.numeroFabrica} · ` : ""}{dataCurta(p.criadoEm)} · {reais(p.valorTotal)}
+                {p.numeroFabrica ? `Pedido ${p.numeroFabrica} · ` : ""}{dataCurta(p.criadoEm)} · {reais(valorFinal(p))}
                 {p.comissaoPercentual != null ? ` · ${p.comissaoPercentual}%` : ""}
               </div>
+              {p.valorFaturado != null && p.valorFaturado !== p.valorTotal && (
+                <div className="detalhe">Valor da nota (pedido era {reais(p.valorTotal)})</div>
+              )}
+              {p.valorFaturado == null && (p.status === "faturado" || p.status === "entregue") && (
+                <Link className="detalhe aviso-link" href={`/pedidos/${p.id}`}>Falta o valor final da nota: toque para informar</Link>
+              )}
               <Status status={p.status} />
             </article>
           );

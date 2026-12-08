@@ -1,5 +1,5 @@
 import { listarClientes, listarPedidos } from "./dados";
-import { comissaoDoPedido } from "./regras";
+import { comissaoDoPedido, valorFinal } from "./regras";
 import type { Cliente, Pedido } from "./tipos";
 
 // Só entram na comissão pedidos já lançados no portal.
@@ -36,7 +36,7 @@ export async function comissaoDoMes(pedido?: string): Promise<ComissaoDoMes> {
     meses,
     mes,
     linhas,
-    vendido: linhas.reduce((s, l) => s + l.pedido.valorTotal, 0),
+    vendido: linhas.reduce((s, l) => s + valorFinal(l.pedido), 0),
     total: linhas.reduce((s, l) => s + (l.comissao ?? 0), 0),
     semPercentual: linhas.some((l) => l.comissao === null),
   };

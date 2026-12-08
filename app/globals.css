@@ -169,3 +169,6 @@ a.cartao:active { background: #f1f0ea; }
 
 /* Exportar comissão */
 .exportar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.aviso-link { color: #8a4100; font-weight: 600; }
+.nota-linha { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; padding-top: 10px; border-top: 1px solid var(--linha); }
+.nota-linha:has(> .campo + .campo) { grid-template-columns: 1fr 1fr auto; }

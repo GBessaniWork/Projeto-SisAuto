@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Status from "@/components/Status";
-import { avancarStatus, cancelarPedido } from "@/lib/acoes/pedidos";
+import { avancarStatus, cancelarPedido, salvarNota } from "@/lib/acoes/pedidos";
 import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
 import { dataCurta, linkWhatsApp, PORTAL_PEDIDOS, proximoPasso, reais } from "@/lib/regras";
+
+function valorCampo(v: number | null) {
+  return v == null ? "" : v.toFixed(2).replace(".", ",");
+}
 import { nomeStatus, PROXIMO_STATUS, type ItemPedido } from "@/lib/tipos";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +65,9 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
         <div className="detalhe">{[p.filial, p.formaPagamento, p.prazo, p.desconto ? `${p.desconto}% desc.` : "Tabela cheia"].filter(Boolean).join(" · ")}</div>
         <div className="proximo" style={{ textAlign: "left" }}>{proximoPasso(p)}</div>
         {p.notaFiscal && <div className="detalhe">Nota fiscal {p.notaFiscal}</div>}
+        {p.valorFaturado != null && (
+          <div className="detalhe">Valor final da nota: <strong>{reais(p.valorFaturado)}</strong>{p.valorFaturado !== p.valorTotal ? ` (pedido: ${reais(p.valorTotal)})` : ""}</div>
+        )}
       </section>
 
       {proximo && !modoDemo() && (
@@ -75,13 +82,51 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
             </label>
           )}
           {p.status === "lancado" && (
-            <label className="campo">
-              Número da nota fiscal
-              <input name="nota" inputMode="numeric" />
-            </label>
+            <>
+              <label className="campo">
+                Número da nota fiscal
+                <input name="nota" inputMode="numeric" />
+              </label>
+              <label className="campo">
+                Valor final da nota (R$)
+                <input name="valor" inputMode="decimal" placeholder={valorCampo(p.valorTotal)} />
+              </label>
+            </>
           )}
           <button type="submit" className="botao">{ACAO[p.status]}</button>
         </form>
+      )}
+
+      {!modoDemo() && (p.status === "faturado" || p.status === "entregue") && (
+        <section className="cartao">
+          <h2>Valor final da nota</h2>
+          <p className="sub" style={{ margin: 0 }}>
+            Os rolos mudam de metragem no faturamento. A comissão usa o valor da nota; se o pedido saiu em mais de uma nota, vale a soma.
+          </p>
+          {p.notas.map((n) => (
+            <form key={n.id} action={salvarNota} className="nota-linha">
+              <input type="hidden" name="pedido_id" value={p.id} />
+              <input type="hidden" name="nota_id" value={n.id} />
+              <label className="campo">
+                NF {n.numero}
+                <input name="valor" inputMode="decimal" defaultValue={valorCampo(n.valor)} placeholder={valorCampo(p.valorTotal)} />
+              </label>
+              <button type="submit" className="botao">Salvar</button>
+            </form>
+          ))}
+          <form action={salvarNota} className="nota-linha">
+            <input type="hidden" name="pedido_id" value={p.id} />
+            <label className="campo">
+              {p.notas.length ? "Outra nota" : "Número da nota"}
+              <input name="numero" inputMode="numeric" placeholder="Nº da NF" />
+            </label>
+            <label className="campo">
+              Valor (R$)
+              <input name="valor" inputMode="decimal" placeholder="0,00" />
+            </label>
+            <button type="submit" className="botao-sec">Adicionar</button>
+          </form>
+        </section>
       )}
 
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>

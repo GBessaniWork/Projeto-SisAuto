@@ -77,10 +77,10 @@ export const clientesDemo: Cliente[] = [
 ];
 
 export const pedidosDemo: Pedido[] = [
-  { id: "p1", numeroFabrica: "2260889", clienteId: "leandro", filial: "Matriz", formaPagamento: "Boleto", prazo: null, desconto: 0, valorTotal: 8940, status: "faturado", comissaoPercentual: null, criadoEm: "2026-10-30", notaFiscal: "567552" },
-  { id: "p2", numeroFabrica: null, clienteId: "gustavo", filial: "Filial ES", formaPagamento: "Boleto", prazo: "30/60/90/120/150", desconto: 10, valorTotal: 6480, status: "previa_enviada", comissaoPercentual: null, criadoEm: "2026-11-26", notaFiscal: null },
-  { id: "p3", numeroFabrica: null, clienteId: "afonso", filial: "Matriz", formaPagamento: "Boleto", prazo: "60/90/120/150", desconto: 10, valorTotal: 5120, status: "previa_enviada", comissaoPercentual: null, criadoEm: "2026-11-26", notaFiscal: null },
-  { id: "p4", numeroFabrica: null, clienteId: "andreusa", filial: "Filial SC", formaPagamento: "Boleto", prazo: "100/140", desconto: 10, valorTotal: 7300, status: "aprovado", comissaoPercentual: null, criadoEm: "2026-11-25", notaFiscal: null },
-  { id: "p5", numeroFabrica: "2261034", clienteId: "bruna", filial: "Matriz", formaPagamento: "Boleto", prazo: "30/60/90/120/150", desconto: 10, valorTotal: 9210, status: "lancado", comissaoPercentual: null, criadoEm: "2026-11-24", notaFiscal: null },
-  { id: "p6", numeroFabrica: null, clienteId: "nelize", filial: "Filial ES", formaPagamento: "Cartão", prazo: null, desconto: 0, valorTotal: 2150, status: "rascunho", comissaoPercentual: null, criadoEm: "2026-11-27", notaFiscal: null },
+  { id: "p1", numeroFabrica: "2260889", clienteId: "leandro", filial: "Matriz", formaPagamento: "Boleto", prazo: null, desconto: 0, valorTotal: 8940, status: "faturado", comissaoPercentual: null, criadoEm: "2026-10-30", notaFiscal: "567552", valorFaturado: 9012.35 },
+  { id: "p2", numeroFabrica: null, clienteId: "gustavo", filial: "Filial ES", formaPagamento: "Boleto", prazo: "30/60/90/120/150", desconto: 10, valorTotal: 6480, status: "previa_enviada", comissaoPercentual: null, criadoEm: "2026-11-26", notaFiscal: null, valorFaturado: null },
+  { id: "p3", numeroFabrica: null, clienteId: "afonso", filial: "Matriz", formaPagamento: "Boleto", prazo: "60/90/120/150", desconto: 10, valorTotal: 5120, status: "previa_enviada", comissaoPercentual: null, criadoEm: "2026-11-26", notaFiscal: null, valorFaturado: null },
+  { id: "p4", numeroFabrica: null, clienteId: "andreusa", filial: "Filial SC", formaPagamento: "Boleto", prazo: "100/140", desconto: 10, valorTotal: 7300, status: "aprovado", comissaoPercentual: null, criadoEm: "2026-11-25", notaFiscal: null, valorFaturado: null },
+  { id: "p5", numeroFabrica: "2261034", clienteId: "bruna", filial: "Matriz", formaPagamento: "Boleto", prazo: "30/60/90/120/150", desconto: 10, valorTotal: 9210, status: "lancado", comissaoPercentual: null, criadoEm: "2026-11-24", notaFiscal: null, valorFaturado: null },
+  { id: "p6", numeroFabrica: null, clienteId: "nelize", filial: "Filial ES", formaPagamento: "Cartão", prazo: null, desconto: 0, valorTotal: 2150, status: "rascunho", comissaoPercentual: null, criadoEm: "2026-11-27", notaFiscal: null, valorFaturado: null },
 ];

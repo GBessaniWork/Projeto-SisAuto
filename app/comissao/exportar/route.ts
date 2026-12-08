@@ -47,7 +47,8 @@ async function planilha(d: ComissaoDoMes): Promise<ArrayBuffer> {
     { header: "Filial", key: "filial", width: 12 },
     { header: "Status", key: "status", width: 18 },
     { header: "NF", key: "nf", width: 10 },
-    { header: "Valor", key: "valor", width: 14 },
+    { header: "Valor pedido", key: "valor", width: 14 },
+    { header: "Valor nota", key: "nota", width: 14 },
     { header: "% Comissão", key: "pct", width: 12 },
     { header: "Comissão", key: "comissao", width: 14 },
   ];
@@ -62,16 +63,18 @@ async function planilha(d: ComissaoDoMes): Promise<ArrayBuffer> {
       status: nomeStatus(p.status),
       nf: p.notaFiscal ?? "",
       valor: p.valorTotal,
+      nota: p.valorFaturado,
       pct: p.comissaoPercentual == null ? null : p.comissaoPercentual / 100,
       comissao,
     });
   }
-  const total = ws.addRow({ empresa: "Total", valor: d.vendido, comissao: d.total });
+  const total = ws.addRow({ empresa: "Total (valor final)", nota: d.vendido, comissao: d.total });
   total.font = { bold: true };
   ws.getRow(1).font = { bold: true };
   ws.views = [{ state: "frozen", ySplit: 1 }];
   ws.getColumn("data").numFmt = "dd/mm/yyyy";
   ws.getColumn("valor").numFmt = moeda;
+  ws.getColumn("nota").numFmt = moeda;
   ws.getColumn("comissao").numFmt = moeda;
   ws.getColumn("pct").numFmt = "0.00%";
   return (await wb.xlsx.writeBuffer()) as ArrayBuffer;
@@ -98,13 +101,14 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
     { nome: "Data", w: 62 },
     { nome: "Pedido", w: 58 },
     { nome: "Cliente", w: 100 },
-    { nome: "Empresa", w: 150 },
-    { nome: "Filial", w: 62 },
-    { nome: "Status", w: 92 },
-    { nome: "NF", w: 52 },
-    { nome: "Valor", w: 82, dir: true },
-    { nome: "%", w: 40, dir: true },
-    { nome: "Comissão", w: 70, dir: true },
+    { nome: "Empresa", w: 132 },
+    { nome: "Filial", w: 56 },
+    { nome: "Status", w: 88 },
+    { nome: "NF", w: 48 },
+    { nome: "Valor pedido", w: 76, dir: true },
+    { nome: "Valor nota", w: 76, dir: true },
+    { nome: "%", w: 34, dir: true },
+    { nome: "Comissão", w: 68, dir: true },
   ];
   const tam = 9;
 
@@ -129,13 +133,15 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
 
   pag.drawText(titulo(d), { x: M, y: y - 6, size: 18, font: negrito });
   y -= 34;
-  const resumo = `Vendido ${dinheiro(d.vendido)}   ·   Comissão ${dinheiro(d.total)}   ·   ${d.linhas.length} pedido${d.linhas.length === 1 ? "" : "s"}`;
+  const resumo = `Valor final ${dinheiro(d.vendido)}   ·   Comissão ${dinheiro(d.total)}   ·   ${d.linhas.length} pedido${d.linhas.length === 1 ? "" : "s"}`;
   pag.drawText(resumo, { x: M, y, size: 11, font: fonte });
   y -= 16;
   if (d.semPercentual) {
     pag.drawText("Alguns pedidos estão sem percentual de comissão e não entram no total.", { x: M, y, size: 9, font: fonte, color: cinza });
     y -= 14;
   }
+  pag.drawText("A comissão é sobre o valor da nota; sem nota com valor, vale o valor do pedido.", { x: M, y, size: 9, font: fonte, color: cinza });
+  y -= 14;
   y -= 10;
   cabecalho();
 
@@ -155,6 +161,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
         nomeStatus(p.status),
         p.notaFiscal ?? "",
         dinheiro(p.valorTotal),
+        p.valorFaturado == null ? "—" : dinheiro(p.valorFaturado),
         p.comissaoPercentual == null ? "—" : `${p.comissaoPercentual.toLocaleString("pt-BR")}%`,
         comissao == null ? "—" : dinheiro(comissao),
       ],
@@ -169,7 +176,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
     pag = doc.addPage([L, A]);
     y = A - M;
   }
-  escrever(["", "", "", "Total", "", "", "", dinheiro(d.vendido), "", dinheiro(d.total)], negrito);
+  escrever(["", "", "", "Total (valor final)", "", "", "", "", dinheiro(d.vendido), "", dinheiro(d.total)], negrito);
 
   const paginas = doc.getPages();
   paginas.forEach((pg, i) =>

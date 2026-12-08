@@ -47,6 +47,7 @@ export type Pedido = {
   comissaoPercentual: number | null;
   criadoEm: string; // ISO
   notaFiscal: string | null;
+  valorFaturado: number | null; // soma das notas com valor; null se nenhuma nota tem valor
 };
 
 export type Filial = {
@@ -66,7 +67,10 @@ export type ItemPedido = {
   precoUnitario: number; // preço de tabela, sem desconto
 };
 
+export type NotaFiscal = { id: string; numero: string; valor: number | null };
+
 export type PedidoDetalhe = Pedido & {
+  notas: NotaFiscal[];
   filialId: string | null;
   observacoes: string | null;
   itens: ItemPedido[];
