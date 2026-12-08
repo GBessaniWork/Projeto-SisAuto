@@ -35,9 +35,15 @@ export function proximoPasso(p: Pedido): string {
   }
 }
 
+// A comissão é sobre o valor final da nota (os rolos variam de metragem no faturamento).
+// Enquanto não tem nota com valor, vale o valor do pedido.
+export function valorFinal(p: Pedido): number {
+  return p.valorFaturado ?? p.valorTotal;
+}
+
 export function comissaoDoPedido(p: Pedido): number | null {
   if (p.comissaoPercentual == null) return null;
-  return (p.valorTotal * p.comissaoPercentual) / 100;
+  return Math.round(valorFinal(p) * p.comissaoPercentual) / 100;
 }
 
 export function reais(v: number): string {

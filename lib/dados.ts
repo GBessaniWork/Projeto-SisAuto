@@ -7,6 +7,13 @@ function falhou(onde: string, e: { message: string; code?: string }): never {
   throw new Error(`${onde}: ${e.message}`);
 }
 
+// Valor final faturado: soma das notas que têm valor. Sem nenhum valor de nota, null.
+function somaNotas(notas: { valor: number | string | null }[]): number | null {
+  const com = notas.filter((n) => n.valor != null);
+  if (com.length === 0) return null;
+  return Math.round(com.reduce((s, n) => s + Number(n.valor), 0) * 100) / 100;
+}
+
 export function modoDemo(): boolean {
   return !supabaseConfigurado();
 }
@@ -38,12 +45,12 @@ export async function listarPedidos(): Promise<Pedido[]> {
   if (!db) return pedidosDemo;
   const { data, error } = await db
     .from("pedidos")
-    .select("id, numero_fabrica, cliente_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, filiais(nome), notas_fiscais(numero)")
+    .select("id, numero_fabrica, cliente_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, filiais(nome), notas_fiscais(numero, valor)")
     .order("criado_em", { ascending: false });
   if (error) falhou("consulta", error);
   return (data ?? []).map((p) => {
     const filial = p.filiais as unknown as { nome: string } | null;
-    const notas = (p.notas_fiscais ?? []) as { numero: string }[];
+    const notas = (p.notas_fiscais ?? []) as { id?: string; numero: string; valor: number | string | null }[];
     return {
       id: p.id,
       numeroFabrica: p.numero_fabrica,
@@ -57,6 +64,7 @@ export async function listarPedidos(): Promise<Pedido[]> {
       comissaoPercentual: p.comissao_percentual == null ? null : Number(p.comissao_percentual),
       criadoEm: p.criado_em,
       notaFiscal: notas.at(-1)?.numero ?? null,
+      valorFaturado: somaNotas(notas),
     };
   });
 }
@@ -110,17 +118,17 @@ export async function buscarPedido(id: string): Promise<PedidoDetalhe | null> {
   const db = await supabaseServidor();
   if (!db) {
     const p = pedidosDemo.find((x) => x.id === id);
-    return p ? { ...p, filialId: null, observacoes: null, itens: [] } : null;
+    return p ? { ...p, filialId: null, observacoes: null, itens: [], notas: p.notaFiscal ? [{ id: "demo", numero: p.notaFiscal, valor: p.valorFaturado }] : [] } : null;
   }
   const { data: p, error } = await db
     .from("pedidos")
-    .select("id, numero_fabrica, cliente_id, filial_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, observacoes, filiais(nome), notas_fiscais(numero), itens_pedido(id, codigo, descricao, cor, quantidade, unidade, preco_unitario)")
+    .select("id, numero_fabrica, cliente_id, filial_id, forma_pagamento, prazo, desconto, valor_total, status, comissao_percentual, criado_em, observacoes, filiais(nome), notas_fiscais(id, numero, valor), itens_pedido(id, codigo, descricao, cor, quantidade, unidade, preco_unitario)")
     .eq("id", id)
     .maybeSingle();
   if (error) falhou("consulta", error);
   if (!p) return null;
   const filial = p.filiais as unknown as { nome: string } | null;
-  const notas = (p.notas_fiscais ?? []) as { numero: string }[];
+  const notas = (p.notas_fiscais ?? []) as { id?: string; numero: string; valor: number | string | null }[];
   const itens = (p.itens_pedido ?? []) as {
     id: string; codigo: string; descricao: string | null; cor: string | null;
     quantidade: number; unidade: string | null; preco_unitario: number;
@@ -139,6 +147,8 @@ export async function buscarPedido(id: string): Promise<PedidoDetalhe | null> {
     comissaoPercentual: p.comissao_percentual == null ? null : Number(p.comissao_percentual),
     criadoEm: p.criado_em,
     notaFiscal: notas.at(-1)?.numero ?? null,
+    valorFaturado: somaNotas(notas),
+    notas: notas.map((n) => ({ id: n.id!, numero: n.numero, valor: n.valor == null ? null : Number(n.valor) })),
     observacoes: p.observacoes,
     itens: itens.map((i) => ({
       id: i.id,

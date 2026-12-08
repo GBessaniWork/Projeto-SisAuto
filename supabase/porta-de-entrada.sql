@@ -154,6 +154,10 @@ begin
   if not exists (select 1 from notas_fiscais where pedido_id = ped and numero = nota) then
     insert into notas_fiscais (pedido_id, numero, emitida_em, valor, transportadora)
     values (ped, nota, emitida, valor, transportadora);
+  elsif valor is not null then
+    -- A nota já existia: atualiza o valor final (comissão é sobre o valor da nota).
+    update notas_fiscais set valor = api_marcar_faturado.valor
+     where pedido_id = ped and numero = api_marcar_faturado.nota;
   end if;
   if st_antigo not in ('faturado', 'entregue', 'cancelado') then
     update pedidos set status = 'faturado', atualizado_em = now() where id = ped;
