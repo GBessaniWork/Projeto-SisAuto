@@ -41,9 +41,21 @@ export function valorFinal(p: Pedido): number {
   return p.valorFaturado ?? p.valorTotal;
 }
 
+// Regra do usuário (10/12/2026): tabela cheia = 1%; com desconto = 0,65%.
+export const COMISSAO_TABELA_CHEIA = 1;
+export const COMISSAO_COM_DESCONTO = 0.65;
+
+export function percentualPadrao(p: Pick<Pedido, "desconto">): number {
+  return p.desconto > 0 ? COMISSAO_COM_DESCONTO : COMISSAO_TABELA_CHEIA;
+}
+
+// % de comissão do pedido: o que foi informado; se não foi, a regra (tabela cheia 1%, com desconto 0,65%).
+export function percentualDoPedido(p: Pedido): number {
+  return p.comissaoPercentual ?? percentualPadrao(p);
+}
+
 export function comissaoDoPedido(p: Pedido): number | null {
-  if (p.comissaoPercentual == null) return null;
-  return Math.round(valorFinal(p) * p.comissaoPercentual) / 100;
+  return Math.round(valorFinal(p) * percentualDoPedido(p)) / 100;
 }
 
 export function reais(v: number): string {

@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { comissaoDoMes, nomeMes, type ComissaoDoMes } from "@/lib/comissao";
-import { dataCurta, reais } from "@/lib/regras";
+import { dataCurta, percentualDoPedido, reais } from "@/lib/regras";
 import { nomeStatus } from "@/lib/tipos";
 
 export const dynamic = "force-dynamic";
@@ -64,7 +64,7 @@ async function planilha(d: ComissaoDoMes): Promise<ArrayBuffer> {
       nf: p.notaFiscal ?? "",
       valor: p.valorTotal,
       nota: p.valorFaturado,
-      pct: p.comissaoPercentual == null ? null : p.comissaoPercentual / 100,
+      pct: percentualDoPedido(p) / 100,
       comissao,
     });
   }
@@ -162,7 +162,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
         p.notaFiscal ?? "",
         dinheiro(p.valorTotal),
         p.valorFaturado == null ? "—" : dinheiro(p.valorFaturado),
-        p.comissaoPercentual == null ? "—" : `${p.comissaoPercentual.toLocaleString("pt-BR")}%`,
+        `${percentualDoPedido(p).toLocaleString("pt-BR")}%`,
         comissao == null ? "—" : dinheiro(comissao),
       ],
       fonte,

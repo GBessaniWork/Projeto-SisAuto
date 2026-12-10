@@ -134,3 +134,16 @@ export async function salvarNota(f: FormData) {
   revalidatePath("/comissao");
   revalidatePath(`/pedidos/${pedidoId}`);
 }
+
+// Muda o % de comissão do pedido (ex.: 1 para tabela cheia, 0,65 com desconto). Vazio volta para a regra.
+export async function salvarPercentual(f: FormData) {
+  const db = await banco();
+  const id = String(f.get("pedido_id"));
+  const t = String(f.get("percentual") ?? "").replace(",", ".").replace("%", "").trim();
+  const n = t === "" ? null : Number(t);
+  if (n != null && (!Number.isFinite(n) || n < 0 || n > 20)) throw new Error("Percentual inválido.");
+  const { error } = await db.from("pedidos").update({ comissao_percentual: n }).eq("id", id);
+  if (error) throw error;
+  revalidatePath("/comissao");
+  revalidatePath(`/pedidos/${id}`);
+}
