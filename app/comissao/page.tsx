@@ -2,7 +2,7 @@ import Link from "next/link";
 import AvisoDemo from "@/components/AvisoDemo";
 import Status from "@/components/Status";
 import { comissaoDoMes, nomeMes } from "@/lib/comissao";
-import { dataCurta, reais, valorFinal } from "@/lib/regras";
+import { dataCurta, percentualDoPedido, reais, valorFinal } from "@/lib/regras";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +56,7 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
               </div>
               <div className="detalhe">
                 {p.numeroFabrica ? `Pedido ${p.numeroFabrica} · ` : ""}{dataCurta(p.criadoEm)} · {reais(valorFinal(p))}
-                {p.comissaoPercentual != null ? ` · ${p.comissaoPercentual}%` : ""}
+                {` · ${percentualDoPedido(p).toLocaleString("pt-BR")}%`}
               </div>
               {p.valorFaturado != null && p.valorFaturado !== p.valorTotal && (
                 <div className="detalhe">Valor da nota (pedido era {reais(p.valorTotal)})</div>

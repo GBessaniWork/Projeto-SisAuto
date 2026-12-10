@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Status from "@/components/Status";
-import { avancarStatus, cancelarPedido, salvarNota } from "@/lib/acoes/pedidos";
+import { avancarStatus, cancelarPedido, salvarNota, salvarPercentual } from "@/lib/acoes/pedidos";
 import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
-import { dataCurta, linkWhatsApp, PORTAL_PEDIDOS, proximoPasso, reais } from "@/lib/regras";
+import { comissaoDoPedido, dataCurta, linkWhatsApp, percentualDoPedido, percentualPadrao, PORTAL_PEDIDOS, proximoPasso, reais } from "@/lib/regras";
 
 function valorCampo(v: number | null) {
   return v == null ? "" : v.toFixed(2).replace(".", ",");
@@ -125,6 +125,24 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
               <input name="valor" inputMode="decimal" placeholder="0,00" />
             </label>
             <button type="submit" className="botao-sec">Adicionar</button>
+          </form>
+        </section>
+      )}
+
+      {!modoDemo() && p.status !== "cancelado" && (
+        <section className="cartao">
+          <h2>Comissão</h2>
+          <p className="sub" style={{ margin: 0 }}>
+            {percentualDoPedido(p).toLocaleString("pt-BR")}% = <strong>{reais(comissaoDoPedido(p) ?? 0)}</strong>.
+            {" "}Regra: tabela cheia 1%, com desconto 0,65%{p.comissaoPercentual == null ? " (este pedido segue a regra)" : ""}.
+          </p>
+          <form action={salvarPercentual} className="nota-linha">
+            <input type="hidden" name="pedido_id" value={p.id} />
+            <label className="campo">
+              % de comissão
+              <input name="percentual" inputMode="decimal" defaultValue={p.comissaoPercentual == null ? "" : String(p.comissaoPercentual).replace(".", ",")} placeholder={String(percentualPadrao(p)).replace(".", ",")} />
+            </label>
+            <button type="submit" className="botao">Salvar</button>
           </form>
         </section>
       )}
