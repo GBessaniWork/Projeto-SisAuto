@@ -5,6 +5,10 @@ import { avancarStatus, cancelarPedido, salvarNota, salvarPercentual } from "@/l
 import { buscarPedido, listarClientes, modoDemo } from "@/lib/dados";
 import { comissaoDoPedido, dataCurta, linkWhatsApp, percentualDoPedido, percentualPadrao, PORTAL_PEDIDOS, proximoPasso, reais } from "@/lib/regras";
 
+function hojeBrasilia() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+}
+
 function valorCampo(v: number | null) {
   return v == null ? "" : v.toFixed(2).replace(".", ",");
 }
@@ -91,6 +95,10 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
                 Valor final da nota (R$)
                 <input name="valor" inputMode="decimal" placeholder={valorCampo(p.valorTotal)} />
               </label>
+              <label className="campo">
+                Data do faturamento
+                <input name="emitida" type="date" defaultValue={hojeBrasilia()} />
+              </label>
             </>
           )}
           <button type="submit" className="botao">{ACAO[p.status]}</button>
@@ -101,7 +109,7 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
         <section className="cartao">
           <h2>Valor final da nota</h2>
           <p className="sub" style={{ margin: 0 }}>
-            Os rolos mudam de metragem no faturamento. A comissão usa o valor da nota; se o pedido saiu em mais de uma nota, vale a soma.
+            Os rolos mudam de metragem no faturamento. A comissão usa o valor da nota; se o pedido saiu em mais de uma nota, vale a soma. A comissão entra no mês da data da nota.
           </p>
           {p.notas.map((n) => (
             <form key={n.id} action={salvarNota} className="nota-linha">
@@ -110,6 +118,10 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
               <label className="campo">
                 NF {n.numero}
                 <input name="valor" inputMode="decimal" defaultValue={valorCampo(n.valor)} placeholder={valorCampo(p.valorTotal)} />
+              </label>
+              <label className="campo">
+                Faturada em
+                <input name="emitida" type="date" defaultValue={n.emitidaEm ?? ""} />
               </label>
               <button type="submit" className="botao">Salvar</button>
             </form>
@@ -123,6 +135,10 @@ export default async function PaginaPedido({ params }: { params: Promise<{ id: s
             <label className="campo">
               Valor (R$)
               <input name="valor" inputMode="decimal" placeholder="0,00" />
+            </label>
+            <label className="campo">
+              Faturada em
+              <input name="emitida" type="date" defaultValue={hojeBrasilia()} />
             </label>
             <button type="submit" className="botao-sec">Adicionar</button>
           </form>
