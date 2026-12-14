@@ -40,7 +40,7 @@ async function planilha(d: ComissaoDoMes): Promise<ArrayBuffer> {
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet(d.mes ? nomeMes(d.mes) : "Comissão");
   ws.columns = [
-    { header: "Data", key: "data", width: 12 },
+    { header: "Faturado em", key: "data", width: 12 },
     { header: "Pedido", key: "pedido", width: 11 },
     { header: "Cliente", key: "contato", width: 18 },
     { header: "Empresa", key: "empresa", width: 34 },
@@ -55,7 +55,7 @@ async function planilha(d: ComissaoDoMes): Promise<ArrayBuffer> {
   const moeda = '"R$" #,##0.00';
   for (const { pedido: p, cliente: c, comissao } of d.linhas) {
     ws.addRow({
-      data: new Date(`${p.criadoEm.slice(0, 10)}T12:00:00`),
+      data: p.faturadoEm ? new Date(`${p.faturadoEm}T12:00:00`) : "não faturado",
       pedido: p.numeroFabrica ?? "",
       contato: c?.contato ?? "",
       empresa: c?.empresa ?? "",
@@ -98,7 +98,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
   // A4 deitado, para caber todas as colunas.
   const L = 841.89, A = 595.28, M = 36;
   const cols: { nome: string; w: number; dir?: boolean }[] = [
-    { nome: "Data", w: 62 },
+    { nome: "Faturado", w: 62 },
     { nome: "Pedido", w: 58 },
     { nome: "Cliente", w: 100 },
     { nome: "Empresa", w: 132 },
@@ -140,7 +140,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
     pag.drawText("Alguns pedidos estão sem percentual de comissão e não entram no total.", { x: M, y, size: 9, font: fonte, color: cinza });
     y -= 14;
   }
-  pag.drawText("A comissão é sobre o valor da nota; sem nota com valor, vale o valor do pedido.", { x: M, y, size: 9, font: fonte, color: cinza });
+  pag.drawText("Comissão no mês do faturamento, sobre o valor da nota; pedido a faturar entra pelo valor do pedido.", { x: M, y, size: 9, font: fonte, color: cinza });
   y -= 14;
   y -= 10;
   cabecalho();
@@ -153,7 +153,7 @@ async function pdf(d: ComissaoDoMes): Promise<Uint8Array> {
     }
     escrever(
       [
-        dataCurta(p.criadoEm),
+        p.faturadoEm ? dataCurta(p.faturadoEm) : "a faturar",
         p.numeroFabrica ?? "",
         c?.contato ?? "",
         c?.empresa ?? "",

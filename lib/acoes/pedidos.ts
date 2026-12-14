@@ -87,7 +87,7 @@ export async function avancarStatus(f: FormData) {
   if (error) throw error;
 
   if (numeroNota) {
-    await db.from("notas_fiscais").insert({ pedido_id: id, numero: numeroNota, valor: lerValor(f.get("valor")) });
+    await db.from("notas_fiscais").insert({ pedido_id: id, numero: numeroNota, valor: lerValor(f.get("valor")), emitida_em: lerData(f.get("emitida")) ?? hoje() });
   }
   await db.from("historico_status").insert({ pedido_id: id, status: novo });
   revalidatePath("/");
@@ -113,6 +113,21 @@ function lerValor(v: FormDataEntryValue | null): number | null {
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
 }
 
+// "2026-12-08" (campo de data) ou "08/12/2026" -> "2026-12-08". Vazio ou inválido -> null.
+function lerData(v: FormDataEntryValue | null): string | null {
+  const t = String(v ?? "").trim();
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return null;
+}
+
+// Hoje no horário de Brasília (AAAA-MM-DD).
+function hoje(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+}
+
 // Guarda o valor final de uma nota do pedido (o que a Euro faturou de verdade).
 // Com nota_id atualiza a nota; sem, cria uma nota nova com o número informado.
 export async function salvarNota(f: FormData) {
@@ -121,13 +136,15 @@ export async function salvarNota(f: FormData) {
   const notaId = String(f.get("nota_id") ?? "").trim();
   const numero = String(f.get("numero") ?? "").replace(/\D/g, "");
   const valor = lerValor(f.get("valor"));
+  const emitida = lerData(f.get("emitida"));
   if (notaId) {
     const mudancas: Record<string, unknown> = { valor };
     if (numero) mudancas.numero = numero;
+    if (emitida) mudancas.emitida_em = emitida;
     const { error } = await db.from("notas_fiscais").update(mudancas).eq("id", notaId).eq("pedido_id", pedidoId);
     if (error) throw error;
   } else if (numero) {
-    const { error } = await db.from("notas_fiscais").insert({ pedido_id: pedidoId, numero, valor });
+    const { error } = await db.from("notas_fiscais").insert({ pedido_id: pedidoId, numero, valor, emitida_em: emitida ?? hoje() });
     if (error) throw error;
   }
   revalidatePath("/");

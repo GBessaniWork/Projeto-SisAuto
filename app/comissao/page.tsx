@@ -14,7 +14,7 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
     <>
       <div>
         <h1>Comissão</h1>
-        <p className="sub" style={{ margin: "4px 0 0" }}>Pedidos lançados no portal. Depois do faturamento, vale o valor final da nota.</p>
+        <p className="sub" style={{ margin: "4px 0 0" }}>Cada pedido entra no mês em que faturou, pelo valor final da nota. Lançado e ainda não faturado fica no mês atual e passa para o seguinte se não faturar.</p>
       </div>
       <AvisoDemo />
 
@@ -55,7 +55,8 @@ export default async function PaginaComissao({ searchParams }: { searchParams: P
                 <span className="valor">{com === null ? "—" : reais(com)}</span>
               </div>
               <div className="detalhe">
-                {p.numeroFabrica ? `Pedido ${p.numeroFabrica} · ` : ""}{dataCurta(p.criadoEm)} · {reais(valorFinal(p))}
+                {p.numeroFabrica ? `Pedido ${p.numeroFabrica} · ` : ""}
+                {p.faturadoEm ? `faturado ${dataCurta(p.faturadoEm)}` : p.status === "lancado" ? "aguardando faturar" : dataCurta(p.criadoEm)} · {reais(valorFinal(p))}
                 {` · ${percentualDoPedido(p).toLocaleString("pt-BR")}%`}
               </div>
               {p.valorFaturado != null && p.valorFaturado !== p.valorTotal && (

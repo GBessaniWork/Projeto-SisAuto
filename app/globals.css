@@ -172,3 +172,6 @@ a.cartao:active { background: #f1f0ea; }
 .aviso-link { color: #8a4100; font-weight: 600; }
 .nota-linha { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; padding-top: 10px; border-top: 1px solid var(--linha); }
 .nota-linha:has(> .campo + .campo) { grid-template-columns: 1fr 1fr auto; }
+.nota-linha:has(> .campo + .campo + .campo) { grid-template-columns: 1fr 1fr; }
+.nota-linha:has(> .campo + .campo + .campo) > .botao,
+.nota-linha:has(> .campo + .campo + .campo) > .botao-sec { grid-column: 1 / -1; }
